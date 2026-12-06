@@ -1191,6 +1191,99 @@
       bottom: 84px;
     }
 
+    /* Basic Information / Demographics */
+    .demo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .demo-group {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .demo-group.answered {
+      background: var(--surface);
+      border-color: var(--accent-border);
+    }
+
+    .demo-group.error-highlight {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      animation: shake 0.35s ease;
+    }
+
+    .demo-label {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .demo-required {
+      color: var(--warm);
+      font-size: 13px;
+    }
+
+    .demo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .demo-chip {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .demo-chip:hover {
+      border-color: var(--accent-border);
+      background: #FCFDFD;
+    }
+
+    .demo-chip.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .demo-chip .radio-indicator {
+      width: 16px;
+      height: 16px;
+      margin-top: 0;
+    }
+
+    .demo-chip .radio-indicator::after {
+      width: 6px;
+      height: 6px;
+    }
+
+    body.mode-mobile .demo-chip {
+      font-size: 13px;
+      padding: 8px 12px;
+    }
+
     @media (max-width: 560px) {
       .topbar-inner {
         padding: 10px 14px;
@@ -1353,6 +1446,9 @@
         startMobile: "開始作答",
         continueMobile: "繼續作答",
         sidebarTitle: "題組導覽",
+        basicInfoNum: "基本資料",
+        basicInfoTheme: "受試者背景（僅供統計分析）",
+        basicInfoShort: "基本資料",
         resetDraft: "清除暫存作答",
         resetConfirm: "確定要清除目前所有的作答紀錄並重新開始嗎？",
         resetDone: "已清除作答紀錄",
@@ -1370,7 +1466,7 @@
         mobileStepPrefix: "目前進度：第",
         mobileStepOf: "題 / 共 11 題",
         validationMissing: (count, firstLabel) =>
-          `還有 ${count} 個情境尚未作答（第一個未作答：${firstLabel}），請完成後再提交。`,
+          `還有 ${count} 個項目尚未作答（第一個未作答：${firstLabel}），請完成後再提交。`,
         validationFollowup: "您在第 1 題情境 A 選擇了方案 2，請勾選或填寫一個主要理由。",
         configNotice:
           "提示：目前尚未填入 Google Apps Script 網路應用程式網址（GOOGLE_SCRIPT_URL）。您仍可完整測試作答介面並匯出 CSV/JSON；待貼上部署後的 /exec 網址即可自動將資料寫入指定 Google 試算表。",
@@ -1417,6 +1513,9 @@
         startMobile: "Start Survey",
         continueMobile: "Continue Survey",
         sidebarTitle: "Sections",
+        basicInfoNum: "Basic Info",
+        basicInfoTheme: "Participant Background (For Research Statistics Only)",
+        basicInfoShort: "Basic Info",
         resetDraft: "Clear Draft",
         resetConfirm: "Are you sure you want to clear all your answers and start over?",
         resetDone: "Draft cleared",
@@ -1434,7 +1533,7 @@
         mobileStepPrefix: "Section ",
         mobileStepOf: " of 11",
         validationMissing: (count, firstLabel) =>
-          `${count} scenario(s) still need an answer (first unanswered: ${firstLabel}). Please complete them before submitting.`,
+          `${count} item(s) still need an answer (first unanswered: ${firstLabel}). Please complete them before submitting.`,
         validationFollowup: "You chose Option 2 in Q1 Scenario A—please select or enter one primary reason.",
         configNotice:
           "Setup Notice: GOOGLE_SCRIPT_URL is not configured yet. You can fully test the questionnaire and export CSV/JSON now; once you paste the deployed Apps Script /exec URL, responses will write automatically to your Google Sheet.",
@@ -2504,6 +2603,48 @@
     ];
 
     /* =========================================================================
+       BASIC INFORMATION (DEMOGRAPHICS)
+       ========================================================================= */
+    const BASIC_INFO_FIELDS = [
+      {
+        key: "ageGroup",
+        label: { zh: "1. 年齡層", en: "1. Age Group" },
+        shortLabel: { zh: "年齡層", en: "Age Group" },
+        options: [
+          { value: "12歲以下", label: { zh: "12歲以下", en: "Under 12" } },
+          { value: "13–15歲（國中階段）", label: { zh: "13–15歲（國中階段）", en: "13–15 (Junior High School)" } },
+          { value: "16–18歲（高中階段）", label: { zh: "16–18歲（高中階段）", en: "16–18 (High School)" } },
+          { value: "19–25歲", label: { zh: "19–25歲", en: "19–25" } },
+          { value: "26–40歲", label: { zh: "26–40歲", en: "26–40" } },
+          { value: "41–60歲", label: { zh: "41–60歲", en: "41–60" } },
+          { value: "61歲以上", label: { zh: "61歲以上", en: "61 and above" } }
+        ]
+      },
+      {
+        key: "occupation",
+        label: { zh: "2. 目前主要身分", en: "2. Current Primary Status" },
+        shortLabel: { zh: "目前主要身分", en: "Primary Status" },
+        options: [
+          { value: "在學學生", label: { zh: "在學學生", en: "Student" } },
+          { value: "全職或兼職工作", label: { zh: "全職或兼職工作", en: "Full-time or Part-time Employed" } },
+          { value: "自由業或家務照顧", label: { zh: "自由業或家務照顧", en: "Freelancer / Homemaker" } },
+          { value: "退休或待業", label: { zh: "退休或待業", en: "Retired or Unemployed" } }
+        ]
+      },
+      {
+        key: "gender",
+        label: { zh: "3. 性別", en: "3. Gender" },
+        shortLabel: { zh: "性別", en: "Gender" },
+        options: [
+          { value: "男性", label: { zh: "男性", en: "Male" } },
+          { value: "女性", label: { zh: "女性", en: "Female" } },
+          { value: "非二元性別／其他", label: { zh: "非二元性別／其他", en: "Non-binary / Other" } },
+          { value: "不願透露", label: { zh: "不願透露", en: "Prefer not to say" } }
+        ]
+      }
+    ];
+
+    /* =========================================================================
        APPLICATION STATE
        ========================================================================= */
     const STORAGE_KEY = "redefining_life_survey_v1";
@@ -2511,7 +2652,12 @@
     let state = {
       lang: "zh",
       viewMode: window.innerWidth < 768 ? "mobile" : "desktop",
-      mobileStep: 0, // 0 = intro, 1..11 = question sections
+      mobileStep: 0, // 0 = intro, 1 = basic info (qid 0), 2..12 = Q1..Q11
+      demographics: {
+        ageGroup: "",
+        occupation: "",
+        gender: ""
+      },
       answers: {},   // { Q1A: "Option 1", Q2A: "Yes", ... }
       q1aReason: "",
       q1aReasonOther: "",
@@ -2527,6 +2673,13 @@
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (parsed.lang === "zh" || parsed.lang === "en") state.lang = parsed.lang;
+        if (parsed.demographics && typeof parsed.demographics === "object") {
+          state.demographics = {
+            ageGroup: parsed.demographics.ageGroup || "",
+            occupation: parsed.demographics.occupation || "",
+            gender: parsed.demographics.gender || ""
+          };
+        }
         if (parsed.answers && typeof parsed.answers === "object") state.answers = parsed.answers;
         if (typeof parsed.q1aReason === "string") state.q1aReason = parsed.q1aReason;
         if (typeof parsed.q1aReasonOther === "string") state.q1aReasonOther = parsed.q1aReasonOther;
@@ -2540,6 +2693,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           lang: state.lang,
+          demographics: state.demographics,
           answers: state.answers,
           q1aReason: state.q1aReason,
           q1aReasonOther: state.q1aReasonOther,
@@ -2554,17 +2708,24 @@
        RENDERING HELPERS
        ========================================================================= */
     function getTotalScenarios() {
-      return QUESTIONS.reduce((sum, q) => sum + q.scenarios.length, 0);
+      return BASIC_INFO_FIELDS.length + QUESTIONS.reduce((sum, q) => sum + q.scenarios.length, 0);
     }
 
     function getAnsweredCount() {
       let count = 0;
+      for (const f of BASIC_INFO_FIELDS) {
+        if (state.demographics[f.key]) count++;
+      }
       for (const q of QUESTIONS) {
         for (const s of q.scenarios) {
           if (state.answers[s.id]) count++;
         }
       }
       return count;
+    }
+
+    function isBasicInfoComplete() {
+      return BASIC_INFO_FIELDS.every((f) => Boolean(state.demographics[f.key]));
     }
 
     function isSectionComplete(q) {
@@ -2616,8 +2777,9 @@
         t.metaPills.map((m) => `<span class="meta-pill">${escapeHtml(m)}</span>`).join("");
 
       const answered = getAnsweredCount();
+      const totalItems = getTotalScenarios();
       document.getElementById("btnStartMobile").textContent =
-        answered > 0 ? `${t.continueMobile} (${answered}/22)` : t.startMobile;
+        answered > 0 ? `${t.continueMobile} (${answered}/${totalItems})` : t.startMobile;
 
       // Sidebar
       document.getElementById("sidebarTitle").textContent = t.sidebarTitle;
@@ -2637,11 +2799,60 @@
       }
     }
 
+    function renderBasicInfoSection() {
+      const t = UI[state.lang];
+      const done = isBasicInfoComplete();
+      const groupsHtml = BASIC_INFO_FIELDS.map((field) => {
+        const currentVal = state.demographics[field.key] || "";
+        const chipsHtml = field.options.map((opt) => {
+          const isSel = currentVal === opt.value;
+          return `
+            <button
+              type="button"
+              class="demo-chip ${isSel ? "selected" : ""}"
+              data-field="${field.key}"
+              data-value="${escapeHtml(opt.value)}"
+              onclick="selectDemographic('${field.key}', '${escapeHtml(opt.value)}')"
+              aria-pressed="${isSel}"
+            >
+              <span class="radio-indicator" aria-hidden="true"></span>
+              <span>${escapeHtml(opt.label[state.lang])}</span>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div class="demo-group ${currentVal ? "answered" : ""}" id="demo_${field.key}">
+            <div class="demo-label">
+              <span>${escapeHtml(field.label[state.lang])}</span>
+              <span class="demo-required">*</span>
+            </div>
+            <div class="demo-chips">${chipsHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <section class="question-section" id="section_0" data-qid="0">
+          <div class="section-header">
+            <div class="section-eyebrow">
+              <span class="section-num">${escapeHtml(t.basicInfoNum)}</span>
+              <span class="section-theme">${escapeHtml(t.basicInfoTheme)}</span>
+            </div>
+            <span class="section-status ${done ? "complete" : ""}" id="status_0">
+              ${done ? "✓ " + escapeHtml(t.completeTag) : escapeHtml(t.incompleteTag)}
+            </span>
+          </div>
+          <div class="demo-list">${groupsHtml}</div>
+        </section>
+      `;
+    }
+
     function renderQuestions() {
       const t = UI[state.lang];
       const container = document.getElementById("questionsContainer");
 
-      container.innerHTML = QUESTIONS.map((q) => {
+      container.innerHTML = renderBasicInfoSection() + QUESTIONS.map((q) => {
         const done = isSectionComplete(q);
         const sectionNumText = state.lang === "zh"
           ? `${t.sectionPrefix} ${q.id} ${t.sectionSuffix}`
@@ -2760,7 +2971,23 @@
       document.getElementById("progressFill").style.width = `${pct}%`;
       document.getElementById("sidebarCount").textContent = `${answered} / ${total}`;
 
-      const navHtml = QUESTIONS.map((q) => {
+      const basicDone = isBasicInfoComplete();
+      const basicDotsHtml = BASIC_INFO_FIELDS.map(
+        (f) => `<span class="dot ${state.demographics[f.key] ? "filled" : ""}"></span>`
+      ).join("");
+      const basicNavHtml = `
+        <li class="nav-item">
+          <button type="button" class="${basicDone ? "done" : ""}" onclick="jumpToSection(0)">
+            <span class="nav-item-left">
+              <span class="nav-num">${basicDone ? "✓" : "0"}</span>
+              <span class="nav-label">${escapeHtml(t.basicInfoShort)}</span>
+            </span>
+            <span class="nav-dots" aria-hidden="true">${basicDotsHtml}</span>
+          </button>
+        </li>
+      `;
+
+      const navHtml = basicNavHtml + QUESTIONS.map((q) => {
         const aDone = Boolean(state.answers[q.scenarios[0].id]);
         const bDone = Boolean(state.answers[q.scenarios[1].id]);
         const bothDone = aDone && bDone;
@@ -2822,7 +3049,7 @@
           introCard.classList.add("hidden");
           sections.forEach((el) => {
             const qid = Number(el.dataset.qid);
-            el.classList.toggle("hidden", qid !== state.mobileStep);
+            el.classList.toggle("hidden", (qid + 1) !== state.mobileStep);
           });
           stepHeader.classList.add("active");
           bottomBar.classList.add("active");
@@ -2831,22 +3058,31 @@
       }
     }
 
+    function getTotalMobileSteps() {
+      return QUESTIONS.length + 1;
+    }
+
     function updateMobileControls() {
       const t = UI[state.lang];
       const stepSelect = document.getElementById("mobileStepSelect");
       const prevBtn = document.getElementById("btnMobilePrev");
       const nextBtn = document.getElementById("btnMobileNext");
+      const totalSteps = getTotalMobileSteps();
 
-      stepSelect.innerHTML = QUESTIONS.map((q) => {
+      const basicMark = isBasicInfoComplete() ? "✓ " : "";
+      const basicOpt = `<option value="1" ${state.mobileStep === 1 ? "selected" : ""}>${escapeHtml(basicMark + t.basicInfoShort)}</option>`;
+
+      stepSelect.innerHTML = basicOpt + QUESTIONS.map((q) => {
         const mark = isSectionComplete(q) ? "✓ " : "";
+        const stepNum = q.id + 1;
         const label = state.lang === "zh"
           ? `${mark}第 ${q.id} / 11 題 · ${q.theme.zh}`
           : `${mark}Q${q.id} / 11 · ${q.theme.en}`;
-        return `<option value="${q.id}" ${q.id === state.mobileStep ? "selected" : ""}>${escapeHtml(label)}</option>`;
+        return `<option value="${stepNum}" ${stepNum === state.mobileStep ? "selected" : ""}>${escapeHtml(label)}</option>`;
       }).join("");
 
       prevBtn.textContent = state.mobileStep === 1 ? t.introBtn : t.prevBtn;
-      if (state.mobileStep === QUESTIONS.length) {
+      if (state.mobileStep === totalSteps) {
         nextBtn.textContent = t.submitBtn;
       } else {
         nextBtn.textContent = t.nextBtn;
@@ -2855,7 +3091,7 @@
 
     function jumpMobileStep(val) {
       const n = Number(val);
-      if (n >= 1 && n <= QUESTIONS.length) {
+      if (n >= 1 && n <= getTotalMobileSteps()) {
         clearValidationBanner();
         state.mobileStep = n;
         updateVisibilityForMode();
@@ -2879,8 +3115,12 @@
       const t = UI[state.lang];
       if (mode === "mobile" && state.mobileStep === 0 && getAnsweredCount() > 0) {
         // Jump straight to first incomplete section if already started
-        const firstIncomplete = QUESTIONS.find((q) => !isSectionComplete(q));
-        state.mobileStep = firstIncomplete ? firstIncomplete.id : QUESTIONS.length;
+        if (!isBasicInfoComplete()) {
+          state.mobileStep = 1;
+        } else {
+          const firstIncomplete = QUESTIONS.find((q) => !isSectionComplete(q));
+          state.mobileStep = firstIncomplete ? firstIncomplete.id + 1 : getTotalMobileSteps();
+        }
       }
       renderAll();
       showToast(mode === "desktop" ? t.toastSwitchedDesktop : t.toastSwitchedMobile);
@@ -2888,8 +3128,12 @@
     }
 
     function startMobileSurvey() {
-      const firstIncomplete = QUESTIONS.find((q) => !isSectionComplete(q));
-      state.mobileStep = firstIncomplete ? firstIncomplete.id : 1;
+      if (!isBasicInfoComplete()) {
+        state.mobileStep = 1;
+      } else {
+        const firstIncomplete = QUESTIONS.find((q) => !isSectionComplete(q));
+        state.mobileStep = firstIncomplete ? firstIncomplete.id + 1 : 1;
+      }
       updateVisibilityForMode();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -2905,12 +3149,42 @@
 
     function mobileNext() {
       clearValidationBanner();
-      if (state.mobileStep < QUESTIONS.length) {
+      if (state.mobileStep < getTotalMobileSteps()) {
         state.mobileStep += 1;
         updateVisibilityForMode();
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
         handleSubmit();
+      }
+    }
+
+    function selectDemographic(fieldKey, value) {
+      state.demographics[fieldKey] = value;
+      saveState();
+      clearValidationBanner();
+
+      const group = document.getElementById(`demo_${fieldKey}`);
+      if (group) {
+        group.classList.add("answered");
+        group.classList.remove("error-highlight");
+        group.querySelectorAll(".demo-chip").forEach((btn) => {
+          const isSel = btn.dataset.value === value;
+          btn.classList.toggle("selected", isSel);
+          btn.setAttribute("aria-pressed", String(isSel));
+        });
+      }
+
+      const done = isBasicInfoComplete();
+      const badge = document.getElementById("status_0");
+      const t = UI[state.lang];
+      if (badge) {
+        badge.classList.toggle("complete", done);
+        badge.textContent = done ? `✓ ${t.completeTag}` : t.incompleteTag;
+      }
+
+      renderSidebarAndProgress();
+      if (state.viewMode === "mobile" && state.mobileStep > 0) {
+        updateMobileControls();
       }
     }
 
@@ -3009,6 +3283,7 @@
     function resetDraft() {
       const t = UI[state.lang];
       if (!confirm(t.resetConfirm)) return;
+      state.demographics = { ageGroup: "", occupation: "", gender: "" };
       state.answers = {};
       state.q1aReason = "";
       state.q1aReasonOther = "";
@@ -3055,6 +3330,9 @@
         language: state.lang === "zh" ? "繁體中文" : "English",
         viewMode: state.viewMode,
         durationSeconds: durationSec,
+        ageGroup: state.demographics.ageGroup,
+        occupation: state.demographics.occupation,
+        gender: state.demographics.gender,
         spreadsheetId: SPREADSHEET_ID,
         Q1A_reason: q1aReasonFinal
       };
@@ -3073,10 +3351,23 @@
     function validateBeforeSubmit() {
       const t = UI[state.lang];
       const missing = [];
+      for (const f of BASIC_INFO_FIELDS) {
+        if (!state.demographics[f.key]) {
+          missing.push({
+            mobileStep: 1,
+            elId: `demo_${f.key}`,
+            label: f.shortLabel[state.lang]
+          });
+        }
+      }
       for (const q of QUESTIONS) {
         for (const s of q.scenarios) {
           if (!state.answers[s.id]) {
-            missing.push({ qid: q.id, sid: s.id, label: `Q${q.id}-${s.code}` });
+            missing.push({
+              mobileStep: q.id + 1,
+              elId: `card_${s.id}`,
+              label: `Q${q.id}-${s.code}`
+            });
           }
         }
       }
@@ -3088,15 +3379,15 @@
         banner.classList.add("visible");
 
         if (state.viewMode === "mobile") {
-          state.mobileStep = first.qid;
+          state.mobileStep = first.mobileStep;
           updateVisibilityForMode();
         }
 
         setTimeout(() => {
-          const card = document.getElementById(`card_${first.sid}`);
-          if (card) {
-            card.classList.add("error-highlight");
-            card.scrollIntoView({ behavior: "smooth", block: "center" });
+          const targetEl = document.getElementById(first.elId);
+          if (targetEl) {
+            targetEl.classList.add("error-highlight");
+            targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
           }
         }, 60);
         return false;
@@ -3110,7 +3401,7 @@
           banner.textContent = t.validationFollowup;
           banner.classList.add("visible");
           if (state.viewMode === "mobile") {
-            state.mobileStep = 1;
+            state.mobileStep = 2;
             updateVisibilityForMode();
           }
           setTimeout(() => {
@@ -3279,6 +3570,7 @@
     }
 
     function retakeSurvey() {
+      state.demographics = { ageGroup: "", occupation: "", gender: "" };
       state.answers = {};
       state.q1aReason = "";
       state.q1aReasonOther = "";

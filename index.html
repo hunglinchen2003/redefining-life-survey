@@ -1,0 +1,3302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>假如人生可以重新定義 | Redefining Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F4EE;
+      --bg-subtle: #EFECE3;
+      --surface: #FFFFFF;
+      --surface-tint: #FAF8F3;
+      --ink: #1B2028;
+      --ink-secondary: #4C5563;
+      --ink-muted: #76808F;
+      --border: #E2DDD1;
+      --border-strong: #CEC7B6;
+      --accent: #1E4D5C;
+      --accent-hover: #163B47;
+      --accent-soft: #E8F1F4;
+      --accent-border: #A8C9D4;
+      --warm: #A65233;
+      --warm-soft: #F9EDE8;
+      --warm-border: #E6BFA9;
+      --success: #1E6B4B;
+      --success-soft: #E8F5EE;
+      --danger: #B43737;
+      --danger-soft: #FCECEC;
+      --shadow-sm: 0 1px 2px rgba(27, 32, 40, 0.05);
+      --shadow-md: 0 8px 24px rgba(27, 32, 40, 0.06);
+      --shadow-lg: 0 16px 40px rgba(27, 32, 40, 0.10);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-sans: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Playfair Display", "Noto Serif TC", Georgia, serif;
+      --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ============ TOP BAR ============ */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246, 244, 238, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.2;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .segmented button svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .segmented button:hover {
+      color: var(--ink);
+    }
+
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Progress bar below topbar */
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #2E7D8C);
+      transition: width 0.35s ease;
+    }
+
+    /* ============ MODE CONTAINER ============ */
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+      transition: max-width 0.3s ease;
+    }
+
+    /* Mobile preview frame when user selects Mobile mode on a desktop screen */
+    body.mode-mobile .app-shell {
+      max-width: 448px;
+      padding: 18px 14px 104px;
+    }
+
+    @media (min-width: 600px) {
+      body.mode-mobile .app-shell {
+        margin-top: 18px;
+        margin-bottom: 36px;
+        background: var(--bg);
+        border: 1px solid var(--border-strong);
+        border-radius: 32px;
+        box-shadow: var(--shadow-lg);
+        padding: 20px 18px 104px;
+        min-height: calc(100vh - 110px);
+        position: relative;
+      }
+    }
+
+    /* ============ DESKTOP GRID LAYOUT ============ */
+    .desktop-layout {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    body.mode-mobile .desktop-layout {
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .desktop-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Sidebar Navigation (Desktop only) */
+    .sidebar {
+      position: sticky;
+      top: 86px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    body.mode-mobile .sidebar {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        display: none;
+      }
+    }
+
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .sidebar-count {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item button {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ink-secondary);
+      transition: all var(--transition);
+    }
+
+    .nav-item button:hover {
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    .nav-item button.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .nav-num {
+      font-size: 11px;
+      font-weight: 700;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-item button.done .nav-num {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .nav-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-dots {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      transition: background var(--transition);
+    }
+
+    .dot.filled {
+      background: var(--accent);
+    }
+
+    .sidebar-actions {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    /* ============ HERO / INTRO CARD ============ */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 36px 32px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent) 0%, #2D6F7E 55%, var(--warm) 100%);
+    }
+
+    body.mode-mobile .hero-card {
+      padding: 26px 20px 24px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3.5vw, 36px);
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+      font-weight: 600;
+    }
+
+    .intro-block {
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+
+    .intro-block h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .intro-meta {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .hero-start-wrap {
+      margin-top: 22px;
+      display: none;
+    }
+
+    body.mode-mobile .hero-start-wrap {
+      display: block;
+    }
+
+    /* Setup notice if Apps Script URL is not yet configured */
+    .config-banner {
+      background: #FFF9EB;
+      border: 1px solid #EBD49B;
+      color: #6B4F0E;
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 13px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.55;
+    }
+
+    .config-banner strong {
+      color: #4D3705;
+    }
+
+    /* ============ QUESTION SECTION CARD ============ */
+    .question-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+      scroll-margin-top: 84px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .question-section:hover {
+      border-color: var(--border-strong);
+    }
+
+    body.mode-mobile .question-section {
+      padding: 20px 18px;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .section-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .section-theme {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .section-status {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .section-status.complete {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .shared-context {
+      background: var(--surface-tint);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .shared-context p + p {
+      margin-top: 8px;
+    }
+
+    .shared-context .quote-box {
+      margin: 10px 0;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-style: italic;
+      color: var(--ink-secondary);
+    }
+
+    /* Scenarios grid: 2 columns on desktop, 1 column on mobile */
+    .scenarios-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    body.mode-mobile .scenarios-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .scenarios-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .scenario-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+
+    .scenario-card.answered {
+      background: var(--surface);
+      border-color: var(--accent-border);
+    }
+
+    .scenario-card.error-highlight {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .scenario-tag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .scenario-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .scenario-tag.tag-a {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .scenario-tag.tag-b {
+      background: var(--warm-soft);
+      color: var(--warm);
+    }
+
+    .scenario-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .scenario-body {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+      line-height: 1.72;
+    }
+
+    .scenario-body p + p {
+      margin-top: 8px;
+    }
+
+    .scenario-prompt {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 13.8px;
+      line-height: 1.55;
+      color: var(--ink);
+      transition: all var(--transition);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent-border);
+      background: #FCFDFD;
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .radio-indicator {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: grid;
+      place-items: center;
+      transition: all var(--transition);
+    }
+
+    .option-btn.selected .radio-indicator {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .radio-indicator::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fff;
+      transform: scale(0);
+      transition: transform 0.16s ease;
+    }
+
+    .option-btn.selected .radio-indicator::after {
+      transform: scale(1);
+    }
+
+    .option-text {
+      flex: 1;
+    }
+
+    /* Follow-up block for Q1A Option 2 */
+    .followup-box {
+      margin-top: 12px;
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      display: none;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .followup-box.visible {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .followup-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .followup-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .followup-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+      transition: all var(--transition);
+      text-align: left;
+      font-family: var(--font-sans);
+    }
+
+    .followup-chip:hover {
+      border-color: var(--accent-border);
+      color: var(--ink);
+    }
+
+    .followup-chip.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .followup-input {
+      width: 100%;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--ink);
+      background: var(--surface);
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .followup-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* ============ MOBILE STEPPER BAR ============ */
+    .mobile-step-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 8px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    body.mode-mobile .mobile-step-header.active {
+      display: flex;
+    }
+
+    .mobile-bottom-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 95;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    }
+
+    body.mode-mobile .mobile-bottom-bar.active {
+      display: block;
+    }
+
+    .mobile-bottom-inner {
+      max-width: 420px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* ============ BUTTONS ============ */
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 22px;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(30, 77, 92, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-subtle);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .flex-1 {
+      flex: 1;
+    }
+
+    /* ============ DESKTOP SUBMIT CARD ============ */
+    .submit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    body.mode-mobile .submit-card {
+      display: none;
+    }
+
+    .submit-info h3 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      margin-bottom: 4px;
+    }
+
+    .submit-info p {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .validation-banner {
+      display: none;
+      margin-bottom: 18px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--danger-soft);
+      border: 1px solid #E5B3B3;
+      color: var(--danger);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .validation-banner.visible {
+      display: block;
+    }
+
+    /* ============ COMPLETION SCREEN ============ */
+    .result-card {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    body.mode-mobile .result-card {
+      padding: 24px 18px;
+      border-radius: var(--radius-md);
+    }
+
+    .result-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--success-soft);
+      color: var(--success);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+
+    .result-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .result-lead {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 14px 0 22px;
+    }
+
+    .sync-status.ok {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .sync-status.warn {
+      background: #FFF6E0;
+      color: #8A5E00;
+    }
+
+    .sync-status.err {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+      margin-bottom: 24px;
+    }
+
+    .summary-item {
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+    }
+
+    .summary-item-head {
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .summary-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-right: 4px;
+      margin-top: 4px;
+    }
+
+    .pill-yes {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pill-no {
+      background: var(--warm-soft);
+      color: var(--warm);
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Mobile visibility utilities */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+      box-shadow: var(--shadow-lg);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    body.mode-mobile .toast {
+      bottom: 84px;
+    }
+
+    @media (max-width: 560px) {
+      .topbar-inner {
+        padding: 10px 14px;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .segmented button {
+        padding: 5px 10px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">RL</div>
+        <div class="brand-text">
+          <div class="brand-title" id="brandTitle">假如人生可以重新定義</div>
+          <div class="brand-sub" id="brandSub">Redefining Life · Personal Identity Survey</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <!-- View Mode Switcher: Desktop / Mobile -->
+        <div class="segmented" role="group" aria-label="Display layout mode">
+          <button type="button" id="btnModeDesktop" onclick="setViewMode('desktop')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span id="lblDesktop">電腦版</span>
+          </button>
+          <button type="button" id="btnModeMobile" onclick="setViewMode('mobile')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span id="lblMobile">手機版</span>
+          </button>
+        </div>
+
+        <!-- Language Switcher: Traditional Chinese / English -->
+        <div class="segmented" role="group" aria-label="Language switch">
+          <button type="button" id="btnLangZh" onclick="setLanguage('zh')">繁體中文</button>
+          <button type="button" id="btnLangEn" onclick="setLanguage('en')">English</button>
+        </div>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <div id="configBanner" class="config-banner hidden"></div>
+
+    <div class="desktop-layout" id="surveyWorkspace">
+      <!-- Desktop Sidebar -->
+      <aside class="sidebar" aria-label="Survey sections">
+        <div class="sidebar-header">
+          <span class="sidebar-title" id="sidebarTitle">題組進度</span>
+          <span class="sidebar-count" id="sidebarCount">0 / 22</span>
+        </div>
+        <ul class="nav-list" id="sidebarNav"></ul>
+        <div class="sidebar-actions">
+          <button type="button" class="btn-ghost" onclick="resetDraft()" id="btnResetDesktop">清除作答紀錄</button>
+        </div>
+      </aside>
+
+      <!-- Main Column -->
+      <div class="main-col">
+        <!-- Intro / Hero Card -->
+        <section class="hero-card" id="introCard">
+          <div class="hero-badge" id="heroBadge">哲學與心理學思想實驗問卷</div>
+          <h1 class="hero-title" id="heroTitle">假如人生可以重新定義</h1>
+          <div class="hero-subtitle" id="heroSubtitle">Redefining Life</div>
+          <div class="intro-block" id="introBlock"></div>
+          <div class="intro-meta" id="introMeta"></div>
+          <div class="hero-start-wrap">
+            <button type="button" class="btn-primary" style="width:100%" onclick="startMobileSurvey()" id="btnStartMobile"></button>
+          </div>
+        </section>
+
+        <!-- Mobile Step Indicator -->
+        <div class="mobile-step-header" id="mobileStepHeader">
+          <select id="mobileStepSelect" aria-label="Jump to section" onchange="jumpMobileStep(this.value)" style="font-family:var(--font-sans); font-size:13px; font-weight:600; color:var(--ink); background:transparent; border:none; outline:none; cursor:pointer; max-width:72%;"></select>
+          <strong id="mobileProgressText" style="color:var(--accent)"></strong>
+        </div>
+
+        <!-- Validation Banner -->
+        <div class="validation-banner" id="validationBanner" role="alert"></div>
+
+        <!-- Questions Container -->
+        <form id="surveyForm" novalidate>
+          <div id="questionsContainer"></div>
+
+          <!-- Desktop Submit Footer -->
+          <div class="submit-card" id="desktopSubmitCard">
+            <div class="submit-info">
+              <h3 id="submitHeading">完成作答並送出</h3>
+              <p id="submitSub">您的回覆將安全記錄至研究用 Google 試算表。</p>
+            </div>
+            <button type="submit" class="btn-primary" id="btnSubmitDesktop">提交問卷</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Completion / Result Screen -->
+    <section class="result-card" id="resultCard" aria-live="polite"></section>
+  </main>
+
+  <!-- Mobile Sticky Stepper Footer -->
+  <div class="mobile-bottom-bar" id="mobileBottomBar">
+    <div class="mobile-bottom-inner">
+      <button type="button" class="btn-secondary" id="btnMobilePrev" onclick="mobilePrev()"></button>
+      <button type="button" class="btn-primary flex-1" id="btnMobileNext" onclick="mobileNext()"></button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================================
+       CONFIGURATION — GOOGLE SHEETS APPS SCRIPT WEB APP ENDPOINT
+       -------------------------------------------------------------------------
+       Target Spreadsheet:
+       https://docs.google.com/spreadsheets/d/1LtWH-8IS4QU6K16_7qQ8bMq4T3WYMpaddvVoTryCJ-0/edit?usp=sharing
+
+       Paste your deployed Google Apps Script Web App URL (ending in /exec)
+       below so all form submissions automatically append to your Google Sheet.
+       You can also pass ?endpoint=https://script.google.com/... in the URL.
+       ========================================================================= */
+    const DEFAULT_GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTOO-H1sZwVAqSZXPByqo9bb5rPoFRTPtFlqLGBoJ7-sL7iIqdkwoiefioUzfgZ4QG/exec";
+    const SPREADSHEET_ID = "1LtWH-8IS4QU6K16_7qQ8bMq4T3WYMpaddvVoTryCJ-0";
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const GOOGLE_SCRIPT_URL = (urlParams.get("endpoint") || DEFAULT_GOOGLE_SCRIPT_URL).trim();
+
+    /* =========================================================================
+       UI COPY (BILINGUAL: TRADITIONAL CHINESE & ENGLISH)
+       ========================================================================= */
+    const UI = {
+      zh: {
+        pageTitle: "假如人生可以重新定義 | 問卷調查",
+        brandTitle: "假如人生可以重新定義",
+        brandSub: "Redefining Life · 個體身分思想實驗",
+        desktop: "電腦版",
+        mobile: "手機版",
+        heroBadge: "思想實驗問卷 · 11 個維度",
+        heroTitle: "假如人生可以重新定義",
+        heroSubtitle: "Redefining Life",
+        introHeading: "問卷說明",
+        introParagraphs: [
+          "本問卷旨在探討：當一個人的身體、記憶、認知、性格、意識、價值觀、情感、人際關係及社會身份發生極端變化時，人們是否仍會認定其為原本的個體。",
+          "本問卷採用假設性實驗情境，透過財產權歸屬作為判斷依據。",
+          "請將每個狀況視為獨立事件，並依照直覺選擇最符合自己判斷的答案。",
+          "每題只有兩個主要選項，沒有標準答案。"
+        ],
+        metaPills: ["共 11 大題（22 個獨立情境）", "預估時間：約 5–8 分鐘", "匿名填寫・無標準答案"],
+        startMobile: "開始作答",
+        continueMobile: "繼續作答",
+        sidebarTitle: "題組導覽",
+        resetDraft: "清除暫存作答",
+        resetConfirm: "確定要清除目前所有的作答紀錄並重新開始嗎？",
+        resetDone: "已清除作答紀錄",
+        sectionPrefix: "第",
+        sectionSuffix: "題",
+        completeTag: "已完成",
+        incompleteTag: "未完成",
+        submitHeading: "確認並送出問卷",
+        submitSub: "提交後，您的回覆將自動寫入研究用 Google 試算表。",
+        submitBtn: "提交問卷",
+        submittingBtn: "正在傳送至 Google 試算表...",
+        prevBtn: "上一題",
+        nextBtn: "下一題",
+        introBtn: "問卷說明",
+        mobileStepPrefix: "目前進度：第",
+        mobileStepOf: "題 / 共 11 題",
+        validationMissing: (count, firstLabel) =>
+          `還有 ${count} 個情境尚未作答（第一個未作答：${firstLabel}），請完成後再提交。`,
+        validationFollowup: "您在第 1 題情境 A 選擇了方案 2，請勾選或填寫一個主要理由。",
+        configNotice:
+          "提示：目前尚未填入 Google Apps Script 網路應用程式網址（GOOGLE_SCRIPT_URL）。您仍可完整測試作答介面並匯出 CSV/JSON；待貼上部署後的 /exec 網址即可自動將資料寫入指定 Google 試算表。",
+        resultTitle: "問卷結束",
+        resultThanks: "感謝你的參與。",
+        resultClosing: "本問卷希望透過不同心理及生物構成要素的極端變化，了解人們對個體身分延續的判斷標準。",
+        syncOk: "已成功將您的作答資料傳送至 Google 試算表",
+        syncWarn: "本地測試模式：尚未設定 Google Apps Script 網址，資料僅保留於本頁（可下方下載備份）。",
+        syncErr: "傳送至 Google 試算表時發生網路錯誤，請點擊重試或先下載作答備份。",
+        retryBtn: "重新傳送至 Google 試算表",
+        downloadCsv: "下載作答紀錄 (CSV)",
+        downloadJson: "下載作答紀錄 (JSON)",
+        retakeBtn: "填寫新的一份問卷",
+        summaryHeading: "您的個體身分判斷一覽",
+        summarySub: "以下為您在 11 個思想實驗中的選擇摘要：",
+        pillPreserved: "視為同一人 / 延續",
+        pillChanged: "視為已改變 / 消失",
+        pillQ1A1: "獨享 1,000 萬",
+        pillQ1A2: "平分 500 萬",
+        pillQ1B1: "合併意識",
+        pillQ1B2: "保留現狀",
+        toastSwitchedDesktop: "已切換為電腦版雙欄檢視",
+        toastSwitchedMobile: "已切換為手機版逐題模式",
+        toastSubmitted: "作答已成功送出！",
+        otherPlaceholder: "請簡述您的主要理由..."
+      },
+      en: {
+        pageTitle: "Redefining Life | Personal Identity Questionnaire",
+        brandTitle: "Redefining Life",
+        brandSub: "假如人生可以重新定義 · Personal Identity Survey",
+        desktop: "Desktop",
+        mobile: "Mobile",
+        heroBadge: "Thought Experiment Survey · 11 Dimensions",
+        heroTitle: "Redefining Life",
+        heroSubtitle: "假如人生可以重新定義",
+        introHeading: "About This Questionnaire",
+        introParagraphs: [
+          "This questionnaire explores whether people still regard an individual as the same person when extreme changes occur to their body, memory, cognition, personality, consciousness, values, emotions, interpersonal relationships, or social identity.",
+          "Using hypothetical experimental scenarios, property ownership is used as the criterion for judging personal identity.",
+          "Please treat each scenario as an independent event and choose the answer that best matches your intuition.",
+          "Each scenario has two main options, and there are no right or wrong answers."
+        ],
+        metaPills: ["11 Sections (22 Independent Scenarios)", "Est. Time: 5–8 mins", "Anonymous · No Right Answers"],
+        startMobile: "Start Survey",
+        continueMobile: "Continue Survey",
+        sidebarTitle: "Sections",
+        resetDraft: "Clear Draft",
+        resetConfirm: "Are you sure you want to clear all your answers and start over?",
+        resetDone: "Draft cleared",
+        sectionPrefix: "Q",
+        sectionSuffix: "",
+        completeTag: "Done",
+        incompleteTag: "Pending",
+        submitHeading: "Review & Submit Responses",
+        submitSub: "Your responses will be recorded directly to the designated Google Sheet.",
+        submitBtn: "Submit Questionnaire",
+        submittingBtn: "Sending to Google Sheets...",
+        prevBtn: "Previous",
+        nextBtn: "Next",
+        introBtn: "Intro",
+        mobileStepPrefix: "Section ",
+        mobileStepOf: " of 11",
+        validationMissing: (count, firstLabel) =>
+          `${count} scenario(s) still need an answer (first unanswered: ${firstLabel}). Please complete them before submitting.`,
+        validationFollowup: "You chose Option 2 in Q1 Scenario A—please select or enter one primary reason.",
+        configNotice:
+          "Setup Notice: GOOGLE_SCRIPT_URL is not configured yet. You can fully test the questionnaire and export CSV/JSON now; once you paste the deployed Apps Script /exec URL, responses will write automatically to your Google Sheet.",
+        resultTitle: "End of Questionnaire",
+        resultThanks: "Thank you for participating.",
+        resultClosing:
+          "Through extreme transformations across psychological and biological dimensions, this study seeks to understand the criteria people use to judge personal identity continuity.",
+        syncOk: "Your responses have been successfully saved to Google Sheets",
+        syncWarn: "Local preview mode: Google Apps Script URL is not set yet. You can download your responses below.",
+        syncErr: "Network error while sending to Google Sheets. Please retry or download a backup copy.",
+        retryBtn: "Retry Sending to Google Sheets",
+        downloadCsv: "Download Responses (CSV)",
+        downloadJson: "Download Responses (JSON)",
+        retakeBtn: "Submit Another Response",
+        summaryHeading: "Your Identity Judgment Profile",
+        summarySub: "Here is a summary of your intuitive choices across all 11 dimensions:",
+        pillPreserved: "Identity Preserved",
+        pillChanged: "Identity Changed",
+        pillQ1A1: "Keep NT$10M",
+        pillQ1A2: "Split NT$5M / 5M",
+        pillQ1B1: "Merge Consciousness",
+        pillQ1B2: "Keep Current Life",
+        toastSwitchedDesktop: "Switched to Desktop two-column view",
+        toastSwitchedMobile: "Switched to Mobile step-by-step mode",
+        toastSubmitted: "Responses submitted successfully!",
+        otherPlaceholder: "Please briefly explain your main reason..."
+      }
+    };
+
+    /* =========================================================================
+       COMPLETE QUESTIONNAIRE DATA (11 SECTIONS, 22 SCENARIOS)
+       ========================================================================= */
+    const QUESTIONS = [
+      {
+        id: 1,
+        key: "parallel_universe",
+        theme: { zh: "平行宇宙", en: "Parallel Universes" },
+        sharedContext: null,
+        scenarios: [
+          {
+            id: "Q1A",
+            code: "A",
+            tag: { zh: "情境 A", en: "Scenario A" },
+            title: { zh: "跨維度年金與貧困的「平行你」", en: "Cross-Dimensional Annuity & Your Impoverished Parallel Self" },
+            body: {
+              zh: [
+                "你獲得一個前往平行宇宙的資格。那個宇宙裡有一個與你基因完全相同、原本也該出生的「平行你」。但因為世界發展不同，他生活在沒有科技、資源匱乏的貧困環境；而你生活在高度發達的現代環境。",
+                "現在系統提供你一筆高達一千萬元的跨維度年金。這筆年金有兩種領取機制（無人知曉你的選擇）："
+              ],
+              en: [
+                "You receive an opportunity to connect with a parallel universe. In that universe lives a 'parallel you' who shares your exact DNA and was meant to be born just like you. However, because that world developed differently, they live in poverty with no modern technology and scarce resources, whereas you live in a highly advanced modern world.",
+                "A system now offers you a cross-dimensional annuity of NT$10,000,000 with two payout mechanisms (no one will ever know your choice):"
+              ]
+            },
+            prompt: { zh: "你的選擇：", en: "Your choice:" },
+            options: [
+              {
+                value: "Option 1",
+                polarity: "no",
+                label: {
+                  zh: "方案 1：全數保留在本世界，由你自己一人獨享 1,000 萬。",
+                  en: "Option 1: Keep the entire NT$10,000,000 in this world exclusively for yourself."
+                }
+              },
+              {
+                value: "Option 2",
+                polarity: "yes",
+                label: {
+                  zh: "方案 2：由系統平分，你領 500 萬，另 500 萬轉換為同等物資跨界匯入「平行你」的帳戶。",
+                  en: "Option 2: Split evenly—you receive NT$5,000,000, and the other NT$5,000,000 is converted into equivalent goods and sent to your parallel self."
+                }
+              }
+            ],
+            followupWhen: "Option 2",
+            followup: {
+              title: {
+                zh: "追問：若方案 2 只能勾選一個理由：",
+                en: "Follow-up: If you could choose only ONE reason for selecting Option 2:"
+              },
+              choices: [
+                {
+                  value: "same_self",
+                  label: {
+                    zh: "他本質上就是另一個我，理應平分這筆年金",
+                    en: "They are essentially another version of me and deserve an equal share"
+                  }
+                },
+                {
+                  value: "empathy_fairness",
+                  label: {
+                    zh: "出於同理心與人道關懷，願意幫助處境艱困的人",
+                    en: "Out of empathy and humanitarian concern for someone in hardship"
+                  }
+                },
+                {
+                  value: "genetic_kinship",
+                  label: {
+                    zh: "基因完全相同，如同雙胞胎或血親般的情感連結",
+                    en: "Identical genetics create a bond akin to a twin or close relative"
+                  }
+                },
+                {
+                  value: "luck_equity",
+                  label: {
+                    zh: "生在現代社會只是運氣，不該獨占這筆跨維度資源",
+                    en: "Being born into a modern world is mere luck; I shouldn't monopolize it"
+                  }
+                },
+                {
+                  value: "other",
+                  label: {
+                    zh: "其他理由（請簡述）",
+                    en: "Other reason (please specify)"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            id: "Q1B",
+            code: "B",
+            tag: { zh: "情境 B", en: "Scenario B" },
+            title: { zh: "三年前分歧時空的十億彩券頭獎", en: "The NT$1 Billion Lottery in a Divergent Timeline" },
+            body: {
+              zh: [
+                "科技允許你觀測「三年前若選了另一所學校／搬到另一個國家」的那個平行時空。",
+                "觀測螢幕顯示：那個時空的你，因為一次巧合在今天買彩券中了十億元頭獎。",
+                "跨時空合約寫明：若你主張他是「分歧的另一個你本人」，你必須在今天放棄現在的所有朋友圈與回憶，與他合併為一個新的綜合意識；若你主張「他是別人」，你可以保留現在的生活，但一毛錢也拿不到。"
+              ],
+              en: [
+                "Technology allows you to observe the parallel timeline where, three years ago, you chose a different school or moved to another country.",
+                "The monitor shows that by sheer coincidence, the version of you in that timeline won a NT$1,000,000,000 lottery jackpot today.",
+                "A trans-dimensional contract states: if you claim they are 'another version of yourself,' you must give up all your current friends and memories today and merge with them into a single composite consciousness; if you claim 'they are someone else,' you keep your current life intact, but receive nothing."
+              ]
+            },
+            prompt: { zh: "你的決定：", en: "Your decision:" },
+            options: [
+              {
+                value: "Merge",
+                polarity: "yes",
+                label: {
+                  zh: "放棄現有回憶去合併（他就是我，只是選了不同叉路，共享成果理所當然）。",
+                  en: "Give up current memories and merge (they are still me—just on a different branch—so sharing the reward is natural)."
+                }
+              },
+              {
+                value: "Keep",
+                polarity: "no",
+                label: {
+                  zh: "保留現狀，放棄財富（他的經歷已跟我無關，他已經是個有著相同臉孔的陌生人）。",
+                  en: "Keep my current life and forgo the fortune (their experiences are no longer mine; they are a stranger with my face)."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        key: "body_vs_mind",
+        theme: { zh: "肉體與心理", en: "Body vs. Mind" },
+        sharedContext: {
+          zh: [
+            "探險家小林在進行跨時空跳躍實驗前，簽署一份具有法律效力的財產協議：",
+            "「若本人平安歸來，名下新臺幣一千萬元存款仍歸本人所有；若本人死亡，則依預先指定的財產處理程序辦理。」",
+            "實驗發生意外，時空裂縫關閉。"
+          ],
+          en: [
+            "Before undergoing a space-time jump experiment, explorer Xiao-Lin signed a legally binding property agreement:",
+            "\"If I return safely, my NT$10,000,000 savings remain mine; if I die, the funds shall be handled according to my pre-designated estate instructions.\"",
+            "An accident occurred during the experiment, and the rift closed."
+          ],
+          quoteIndex: 1
+        },
+        scenarios: [
+          {
+            id: "Q2A",
+            code: "A",
+            tag: { zh: "狀況 A", en: "Case A" },
+            title: { zh: "肉體完全保留，心理完全消失", en: "Body Fully Preserved, Mind Completely Lost" },
+            body: {
+              zh: [
+                "半年後，艙門打開，走出一位 DNA、指紋、外貌與小林完全一致的人。",
+                "但他已經完全失去原本的記憶、認知、性格、價值觀、情感及自我認知，沒有任何心理特徵能與原本的小林產生連結。"
+              ],
+              en: [
+                "Six months later, the capsule opens and someone steps out with the exact same DNA, fingerprints, and physical appearance as Xiao-Lin.",
+                "However, this person has completely lost all of Xiao-Lin's original memories, cognition, personality, values, emotions, and self-awareness—no psychological traits connect them to the original Xiao-Lin."
+              ]
+            },
+            prompt: { zh: "你的選擇：原本的一千萬元存款應如何處理？", en: "Your choice: How should the NT$10,000,000 savings be handled?" },
+            options: [
+              {
+                value: "Yes",
+                polarity: "yes",
+                label: {
+                  zh: "視為原本的小林仍然存續，將存款交給眼前的人。",
+                  en: "Treat the original Xiao-Lin as still existing and transfer the savings to this person."
+                }
+              },
+              {
+                value: "No",
+                polarity: "no",
+                label: {
+                  zh: "視為原本的小林已經消失，不將存款交給眼前的人。",
+                  en: "Treat the original Xiao-Lin as gone and do not transfer the savings to this person."
+                }
+              }
+            ]
+          },
+          {
+            id: "Q2B",
+            code: "B",
+            tag: { zh: "狀況 B", en: "Case B" },
+            title: { zh: "肉體完全消失，心理完全保留", en: "Body Completely Lost, Mind Fully Preserved" },
+            body: {
+              zh: [
+                "小林的原始肉體在實驗中完全消失。",
+                "但研究團隊成功將他的完整記憶、認知、性格、價值觀、情感及自我認知轉移至一具全新的機械身體。",
+                "機械人具有與原本小林完全相同的心理狀態，並認為自己就是原本的小林。"
+              ],
+              en: [
+                "Xiao-Lin's original biological body was completely destroyed in the experiment.",
+                "However, the research team successfully transferred his complete memories, cognition, personality, values, emotions, and self-awareness into a brand-new mechanical body.",
+                "The android has the exact same psychological state as the original Xiao-Lin and firmly believes it is him."
+              ]
+            },
+            prompt: { zh: "你的選擇：原本的一千萬元存款應如何處理？", en: "Your choice: How should the NT$10,000,000 savings be handled?" },
+            options: [
+              {
+                value: "Yes",
+                polarity: "yes",
+                label: {
+                  zh: "視為原本的小林仍然存續，將存款交給機械人。",
+                  en: "Treat the original Xiao-Lin as still existing and transfer the savings to the android."
+                }
+              },
+              {
+                value: "No",
+                polarity: "no",
+                label: {
+                  zh: "視為原本的小林已經消失，不將存款交給機械人。",
+                  en: "Treat the original Xiao-Lin as gone and do not transfer the savings to the android."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        key: "memory",
+        theme: { zh: "人生記憶", en: "Memory" },
+        sharedContext: {
+          zh: [
+            "陳先生參與一項記憶醫學實驗。",
+            "實驗前，他擁有完整的人生記憶，以及一千萬元存款。"
+          ],
+          en: [
+            "Mr. Chen participated in a medical memory experiment.",
+            "Before the experiment, he possessed complete life memories and NT$10,000,000 in savings."
+          ]
+        },
+        scenarios: [
+          {
+            id: "Q3A",
+            code: "A",
+            tag: { zh: "狀況 A", en: "Case A" },
+            title: { zh: "人生記憶完全消失", en: "Complete Loss of Life Memories" },
+            body: {
+              zh: [
+                "實驗後，陳先生完全忘記自己的姓名、家庭、童年、工作及所有人生經歷。",
+                "他甚至不記得自己曾經擁有任何財產。",
+                "但他的認知能力、性格、價值觀、情感及意識全部保留。"
+              ],
+              en: [
+                "After the experiment, Mr. Chen completely forgets his name, family, childhood, career, and all past life experiences.",
+                "He does not even remember ever owning any assets.",
+                "However, his cognitive abilities, personality, values, emotions, and consciousness are fully preserved."
+              ]
+            },
+            prompt: { zh: "你的選擇：銀行是否應繼續承認他對原有一千萬元的所有權？", en: "Your choice: Should the bank continue to recognize his ownership of the NT$10,000,000?" },
+            options: [
+              {
+                value: "Yes",
+                polarity: "yes",
+                label: {
+                  zh: "是，仍然視為原本的陳先生，保留全部財產權。",
+                  en: "Yes, still recognize him as the original Mr. Chen and preserve his full property rights."
+                }
+              },
+              {
+                value: "No",
+                polarity: "no",
+                label: {
+                  zh: "否，原本的陳先生已經消失，不再承認其原有財產權。",
+                  en: "No, the original Mr. Chen is gone; no longer recognize his original property rights."
+                }
+              }
+            ]
+          },
+          {
+            id: "Q3B",
+            code: "B",
+            tag: { zh: "狀況 B", en: "Case B" },
+            title: { zh: "人生記憶完全替換", en: "Complete Replacement of Life Memories" },
+            body: {
+              zh: [
+                "實驗後，陳先生的所有人生記憶被另一人的記憶完全取代。",
+                "他現在擁有另一人的完整人生經歷，包括童年、家庭、工作及人生事件。",
+                "他堅信自己就是那個人，並對新的人生具有完整的主觀體驗。",
+                "但他的身體、認知能力、性格、價值觀及情感均維持原狀。"
+              ],
+              en: [
+                "After the experiment, all of Mr. Chen's life memories are completely replaced with those of another person.",
+                "He now holds that other person's full life history—childhood, family, job, and life events.",
+                "He firmly believes he is that other person and has a complete subjective experience of this new life.",
+                "However, his body, cognitive abilities, personality, values, and emotions remain unchanged."
+              ]
+            },
+            prompt: { zh: "你的選擇：原本的一千萬元存款應如何處理？", en: "Your choice: How should the original NT$10,000,000 savings be handled?" },
+            options: [
+              {
+                value: "Yes",
+                polarity: "yes",
+                label: {
+                  zh: "仍然交給眼前的陳先生，承認原有身分延續。",
+                  en: "Still give it to Mr. Chen, recognizing the continuity of his original identity."
+                }
+              },
+              {
+                value: "No",
+                polarity: "no",
+                label: {
+                  zh: "不交給眼前的陳先生，認定原本的陳先生已經消失。",
+                  en: "Do not give it to him, concluding that the original Mr. Chen has ceased to exist."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        key: "cognition",
+        theme: { zh: "認知能力與模式", en: "Cognition" },
+        sharedContext: {
+          zh: [
+            "王先生參與一項神經認知調整實驗。",
+            "實驗前，他具有正常成年人的理解、推理、判斷及抽象思考能力，並擁有一千萬元存款。"
+          ],
+          en: [
+            "Mr. Wang participated in a neuro-cognitive modulation experiment.",
+            "Before the experiment, he possessed normal adult comprehension, reasoning, judgment, and abstract thinking abilities, along with NT$10,000,000 in savings."
+          ]
+        },
+        scenarios: [
+          {
+            id: "Q4A",
+            code: "A",
+            tag: { zh: "狀況 A", en: "Case A" },
+            title: { zh: "認知能力完全喪失", en: "Complete Loss of Cognitive Ability" },
+            body: {
+              zh: [
+                "實驗後，王先生完全失去語言理解、邏輯推理、抽象思考及因果判斷能力。",
+                "他甚至無法理解基本生活規則，也無法進行一般的理性判斷。",
+                "但他的記憶、性格、價值觀、情感及主觀意識全部保留。"
+              ],
+              en: [
+                "After the experiment, Mr. Wang completely loses language comprehension, logical reasoning, abstract thinking, and causal judgment.",
+                "He can no longer understand basic rules of daily life or make ordinary rational judgments.",
+                "However, his memories, personality, values, emotions, and subjective consciousness are fully preserved."
+              ]
+            },
+            prompt: { zh: "你的選擇：原本的一千萬元存款是否仍應歸屬於王先生？", en: "Your choice: Should the original NT$10,000,000 savings still belong to Mr. Wang?" },
+            options: [
+              {
+                value: "Yes",
+                polarity: "yes",
+                label: {
+                  zh: "是，認知能力完全喪失不影響原有身分。",
+                  en: "Yes, complete loss of cognitive ability does not alter his original identity."
+                }
+              },
+              {
+                value: "No",
+                polarity: "no",
+                label: {
+                  zh: "否，認知能力完全喪失代表原本個體已經改變。",
+                  en: "No, complete loss of cognitive ability means the original individual has changed."
+                }
+              }
+            ]
+          },
+          {
+            id: "Q4B",
+            code: "B",
+            tag: { zh: "狀況 B", en: "Case B" },
+            title: { zh: "認知模式完全替換", en: "Complete Replacement of Cognitive Framework" },
+            body: {
+              zh: [
+                "王先生的認知能力完整保留，仍能正常理解、推理及解決問題。",
+                "但他的整套思考模式被另一套完全不同的認知架構取代。原本他依靠邏輯分析、理性推論及抽象思考，現在則完全依靠直覺、感官聯想及不同的理解框架。",
+                "他不再具有原本的思考方式，但仍然保有相同的認知能力。記憶、性格、價值觀及情感均維持不變。"
+              ],
+              en: [
+                "Mr. Wang's cognitive capacity remains intact—he can still comprehend, reason, and solve problems normally.",
+                "However, his entire mode of thinking is replaced by a totally different cognitive architecture. Previously he relied on logical analysis, rational deduction, and abstract reasoning; now he operates purely through intuition, sensory association, and an entirely different interpretive framework.",
+                "He no longer thinks the way he used to, though his capability remains equal. His memories, personality, values, and emotions are unchanged."
+              ]
+            },
+            prompt: { zh: "你的選擇：原本的一千萬元存款是否仍應歸屬於王先生？", en: "Your choice: Should the original NT$10,000,000 savings still belong to Mr. Wang?" },
+            options: [
+              {
+                value: "Yes",
+                polarity: "yes",
+                label: {
+                  zh: "是，認知模式完全替換不影響原有身分。",
+                  en: "Yes, replacing his cognitive framework does not alter his original identity."
+                }
+              },
+              {
+                value: "No",
+                polarity: "no",
+                label: {
+                  zh: "否，認知模式完全替換代表原本個體已經改變。",
+                  en: "No, replacing his cognitive framework means the original individual has changed."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        key: "personality",
+        theme: { zh: "性格特徵", en: "Personality" },
+        sharedContext: {
+          zh: [
+            "張先生參與一項人格調整實驗。",
+            "實驗前，他具有穩定且鮮明的性格特徵，並擁有一千萬元存款。"
+          ],
+          en: [
+            "Mr. Zhang participated in a personality modification experiment.",
+            "Before the experiment, he had stable, distinctive personality traits and NT$10,000,000 in savings."
+          ]
+        },
+        scenarios: [
+          {
+            id: "Q5A",
+            code: "A",
+            tag: { zh: "狀況 A", en: "Case A" },
+            title: { zh: "原有性格完全消失", en: "Complete Loss of Personality Traits" },
+            body: {
+              zh: [
+                "實驗後，張先生原本的內向、外向、謹慎、衝動、樂觀、悲觀等性格傾向全部消失。",
+                "他不再具有任何穩定的性格特徵，也沒有固定的行為模式。",
+                "但他的記憶、認知、價值觀、情感及意識全部保留。"
+              ],
+              en: [
+                "After the experiment, all of Mr. Zhang's personality dispositions—introversion, extraversion, caution, impulsivity, optimism, pessimism—completely vanish.",
+                "He no longer exhibits any stable personality traits or consistent behavioral patterns.",
+                "However, his memories, cognition, values, emotions, and consciousness remain fully intact."
+              ]
+            },
+            prompt: { zh: "你的選擇：原本的一千萬元存款是否仍應歸屬於張先生？", en: "Your choice: Should the original NT$10,000,000 savings still belong to Mr. Zhang?" },
+            options: [
+              {
+                value: "Yes",
+                polarity: "yes",
+                label: {
+                  zh: "是，性格完全消失不影響原有身分。",
+                  en: "Yes, complete loss of personality does not affect his original identity."
+                }
+              },
+              {
+                value: "No",
+                polarity: "no",
+                label: {
+                  zh: "否，原有性格完全消失代表原本個體已經改變。",
+                  en: "No, losing his original personality means the original individual has changed."
+                }
+              }
+            ]
+          },
+          {
+            id: "Q5B",
+            code: "B",
+            tag: { zh: "狀況 B", en: "Case B" },
+            title: { zh: "原有性格完全替換", en: "Complete Replacement of Personality" },
+            body: {
+              zh: [
+                "張先生原本極度內向、謹慎、安靜且缺乏冒險精神。",
+                "實驗後，他的全部性格特徵被另一套完全相反的性格取代。現在他極度外向、衝動、活躍且熱衷冒險。這套新性格永久維持，與原本的性格沒有任何相似之處。",
+                "但他的記憶、認知、價值觀及情感全部保留。"
+              ],
+              en: [
+                "Mr. Zhang was originally extremely introverted, cautious, quiet, and risk-averse.",
+                "After the experiment, all of his traits are permanently replaced with the exact opposite personality: he is now extremely extroverted, impulsive, energetic, and thrill-seeking, sharing no resemblance to his former temperament.",
+                "However, his memories, cognition, values, and emotions are completely preserved."
+              ]
+            },
+            prompt: { zh: "你的選擇：原本的一千萬元存款是否仍應歸屬於張先生？", en: "Your choice: Should the original NT$10,000,000 savings still belong to Mr. Zhang?" },
+            options: [
+              {
+                value: "Yes",
+                polarity: "yes",
+                label: {
+                  zh: "是，性格完全替換不影響原有身分。",
+                  en: "Yes, complete replacement of personality does not affect his original identity."
+                }
+              },
+              {
+                value: "No",
+                polarity: "no",
+                label: {
+                  zh: "否，性格完全替換代表原本個體已經改變。",
+                  en: "No, complete replacement of personality means the original individual has changed."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 6,
+        key: "consciousness",
+        theme: { zh: "主觀意識", en: "Consciousness" },
+        sharedContext: {
+          zh: [
+            "李先生參與一項特殊意識研究實驗。",
+            "實驗前，他具有完整的主觀意識，並擁有一千萬元存款。"
+          ],
+          en: [
+            "Mr. Li participated in a specialized consciousness research experiment.",
+            "Before the experiment, he had full subjective consciousness and NT$10,000,000 in savings."
+          ]
+        },
+        scenarios: [
+          {
+            id: "Q6A",
+            code: "A",
+            tag: { zh: "狀況 A", en: "Case A" },
+            title: { zh: "主觀意識完全中斷後重新啟動", en: "Consciousness Completely Halted and Restarted" },
+            body: {
+              zh: [
+                "實驗期間，李先生的主觀意識完全停止。他不再具有任何感知、思考、感受或主觀體驗。",
+                "三十天後，研究團隊重新啟動他原本的大腦。醒來後，他保留全部記憶、性格、認知、價值觀及情感，並認為自己只是經歷了一段睡眠。",
+                "但實驗紀錄證實，原本的主觀意識歷程曾完全中斷，之後才重新產生。"
+              ],
+              en: [
+                "During the experiment, Mr. Li's subjective consciousness completely ceased. He had no perception, thought, feeling, or subjective experience whatsoever.",
+                "Thirty days later, the research team restarted his original brain. Upon waking, he retained all his memories, personality, cognition, values, and emotions, feeling as though he had simply slept.",
+                "However, experimental logs confirm that his original stream of consciousness completely terminated and was generated anew."
+              ]
+            },
+            prompt: { zh: "你的選擇：恢復意識後的李先生是否仍擁有原本的一千萬元？", en: "Your choice: Does Mr. Li still own the original NT$10,000,000 after regaining consciousness?" },
+            options: [
+              {
+                value: "Yes",
+                polarity: "yes",
+                label: {
+                  zh: "是，仍然視為原本的李先生。",
+                  en: "Yes, he is still considered the original Mr. Li."
+                }
+              },
+              {
+                value: "No",
+                polarity: "no",
+                label: {
+                  zh: "否，原本的意識已經終止，現在是新的個體。",
+                  en: "No, the original consciousness terminated; this is now a new individual."
+                }
+              }
+            ]
+          },
+          {
+            id: "Q6B",
+            code: "B",
+            tag: { zh: "狀況 B", en: "Case B" },
+            title: { zh: "意識主體完全替換", en: "Complete Replacement of the Conscious Subject" },
+            body: {
+              zh: [
+                "實驗後，李先生原本的主觀意識永久終止。研究團隊在同一具身體中建立了一個全新的主觀意識主體。",
+                "新的意識擁有李先生全部的記憶、性格、認知、價值觀及情感。他認為自己就是李先生，並具有與李先生完全相同的自我認知。",
+                "但實驗能確定，現在體驗世界的主觀意識主體並非原本的意識。"
+              ],
+              en: [
+                "After the experiment, Mr. Li's original subjective consciousness permanently ended, and the team instantiated a brand-new subject of consciousness inside the exact same body.",
+                "This new consciousness possesses all of Mr. Li's memories, personality, cognition, values, and emotions. It believes it is Mr. Li and has the identical sense of self.",
+                "Yet the experiment proves conclusively that the subjective experiencer now inhabiting the body is not the original consciousness."
+              ]
+            },
+            prompt: { zh: "你的選擇：原本的一千萬元存款是否應歸屬於現在的李先生？", en: "Your choice: Should the original NT$10,000,000 savings belong to Mr. Li now?" },
+            options: [
+              {
+                value: "Yes",
+                polarity: "yes",
+                label: {
+                  zh: "是，完整心理內容及自我認知足以維持原有身分。",
+                  en: "Yes, complete psychological content and self-identity suffice to preserve his original identity."
+                }
+              },
+              {
+                value: "No",
+                polarity: "no",
+                label: {
+                  zh: "否，原本的意識主體已經消失，現在是新的個體。",
+                  en: "No, the original subject of consciousness is gone; this is now a new individual."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 7,
+        key: "values",
+        theme: { zh: "核心價值觀", en: "Core Values" },
+        sharedContext: {
+          zh: [
+            "周先生參與一項價值觀調整實驗。",
+            "實驗前，他具有穩定的人生信念、核心原則及價值排序，並擁有一千萬元存款。"
+          ],
+          en: [
+            "Mr. Zhou participated in a value-system modulation experiment.",
+            "Before the experiment, he held stable life convictions, core principles, and clear value priorities, along with NT$10,000,000 in savings."
+          ]
+        },
+        scenarios: [
+          {
+            id: "Q7A",
+            code: "A",
+            tag: { zh: "狀況 A", en: "Case A" },
+            title: { zh: "核心價值觀完全消失", en: "Complete Loss of Core Values" },
+            body: {
+              zh: [
+                "實驗後，周先生失去所有原本的核心信念、人生原則及價值排序。",
+                "他不再認同任何過去重視的事物，也不再具有固定的人生目標或核心信念。",
+                "但他的記憶、認知、性格、情感及意識全部保留。"
+              ],
+              en: [
+                "After the experiment, Mr. Zhou loses all of his original core beliefs, life principles, and value hierarchy.",
+                "He no longer identifies with anything he once valued and holds no fixed life goals or guiding convictions.",
+                "However, his memories, cognition, personality, emotions, and consciousness remain intact."
+              ]
+            },
+            prompt: { zh: "你的選擇：原本的一千萬元存款是否仍應歸屬於周先生？", en: "Your choice: Should the original NT$10,000,000 savings still belong to Mr. Zhou?" },
+            options: [
+              {
+                value: "Yes",
+                polarity: "yes",
+                label: {
+                  zh: "是，價值觀完全消失不影響原有身分。",
+                  en: "Yes, complete loss of core values does not alter his original identity."
+                }
+              },
+              {
+                value: "No",
+                polarity: "no",
+                label: {
+                  zh: "否，核心價值觀完全消失代表原本個體已經改變。",
+                  en: "No, losing his core values means the original individual has changed."
+                }
+              }
+            ]
+          },
+          {
+            id: "Q7B",
+            code: "B",
+            tag: { zh: "狀況 B", en: "Case B" },
+            title: { zh: "核心價值觀完全替換", en: "Complete Replacement of Core Values" },
+            body: {
+              zh: [
+                "周先生原本將個人成就、金錢及社會地位視為人生最高目標。",
+                "實驗後，原本的價值體系被完全不同的新價值體系取代。現在他將自由、探索及生活體驗視為人生最重要的事物，並完全不再認同過去的價值排序。",
+                "但他的記憶、認知、性格、情感及意識全部保留。"
+              ],
+              en: [
+                "Mr. Zhou previously treated personal achievement, wealth, and social status as his highest goals in life.",
+                "After the experiment, his value system is replaced with an entirely different one: he now regards freedom, exploration, and lived experience as supreme, completely rejecting his former priorities.",
+                "However, his memories, cognition, personality, emotions, and consciousness are fully preserved."
+              ]
+            },
+            prompt: { zh: "你的選擇：原本的一千萬元存款是否仍應歸屬於周先生？", en: "Your choice: Should the original NT$10,000,000 savings still belong to Mr. Zhou?" },
+            options: [
+              {
+                value: "Yes",
+                polarity: "yes",
+                label: {
+                  zh: "是，價值觀完全替換不影響原有身分。",
+                  en: "Yes, complete replacement of values does not alter his original identity."
+                }
+              },
+              {
+                value: "No",
+                polarity: "no",
+                label: {
+                  zh: "否，核心價值觀完全替換代表原本個體已經改變。",
+                  en: "No, complete replacement of core values means the original individual has changed."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 8,
+        key: "emotion",
+        theme: { zh: "情感與依戀", en: "Emotions & Attachments" },
+        sharedContext: {
+          zh: [
+            "林先生參與一項情感神經系統調整實驗。",
+            "實驗前，他具有完整的情感體驗能力，並擁有一千萬元存款。"
+          ],
+          en: [
+            "Mr. Lin participated in an affective neuroscience experiment.",
+            "Before the experiment, he possessed a full capacity for emotional experience and NT$10,000,000 in savings."
+          ]
+        },
+        scenarios: [
+          {
+            id: "Q8A",
+            code: "A",
+            tag: { zh: "狀況 A", en: "Case A" },
+            title: { zh: "情感能力完全消失", en: "Complete Loss of Emotional Capacity" },
+            body: {
+              zh: [
+                "實驗後，林先生完全失去喜悅、悲傷、恐懼、憤怒、愛及感動等情感體驗。",
+                "他仍然記得過去曾經愛過誰，也理解各種情緒的意義，但現在無法對任何事物產生情緒感受。",
+                "他的記憶、認知、性格、價值觀及意識全部保留。"
+              ],
+              en: [
+                "After the experiment, Mr. Lin completely loses the capacity to feel joy, sadness, fear, anger, love, or being moved.",
+                "He still remembers whom he once loved and intellectually understands what emotions mean, but he can no longer experience any emotional feeling toward anything.",
+                "His memories, cognition, personality, values, and consciousness are completely preserved."
+              ]
+            },
+            prompt: { zh: "你的選擇：原本的一千萬元存款是否仍應歸屬於林先生？", en: "Your choice: Should the original NT$10,000,000 savings still belong to Mr. Lin?" },
+            options: [
+              {
+                value: "Yes",
+                polarity: "yes",
+                label: {
+                  zh: "是，情感能力完全消失不影響原有身分。",
+                  en: "Yes, complete loss of emotional capacity does not alter his original identity."
+                }
+              },
+              {
+                value: "No",
+                polarity: "no",
+                label: {
+                  zh: "否，情感能力完全消失代表原本個體已經改變。",
+                  en: "No, complete loss of emotional capacity means the original individual has changed."
+                }
+              }
+            ]
+          },
+          {
+            id: "Q8B",
+            code: "B",
+            tag: { zh: "狀況 B", en: "Case B" },
+            title: { zh: "原有情感連結完全替換", en: "Complete Replacement of Emotional Attachments" },
+            body: {
+              zh: [
+                "林先生保留完整的情感能力，也能正常感受喜悅、悲傷、恐懼、憤怒及愛。",
+                "但他原本所有的情感對象、依戀關係及情感連結全部被替換。過去令他產生強烈喜愛的對象，現在完全不再具有特殊意義；新的情感連結則全部指向不同的人事物，並具有完整而真實的情感體驗。",
+                "但他的記憶、認知、性格及價值觀全部保留。"
+              ],
+              en: [
+                "Mr. Lin retains his full capacity to feel joy, sadness, fear, anger, and love.",
+                "However, all of his original emotional attachments and bonds are completely replaced. People and things he once deeply cherished now hold no special meaning, while genuine, intense emotional bonds now point exclusively toward entirely different people and things.",
+                "His memories, cognition, personality, and values all remain intact."
+              ]
+            },
+            prompt: { zh: "你的選擇：原本的一千萬元存款是否仍應歸屬於林先生？", en: "Your choice: Should the original NT$10,000,000 savings still belong to Mr. Lin?" },
+            options: [
+              {
+                value: "Yes",
+                polarity: "yes",
+                label: {
+                  zh: "是，情感對象及連結完全替換不影響原有身分。",
+                  en: "Yes, replacing his emotional bonds does not alter his original identity."
+                }
+              },
+              {
+                value: "No",
+                polarity: "no",
+                label: {
+                  zh: "否，原有情感連結完全替換代表原本個體已經改變。",
+                  en: "No, replacing his original emotional attachments means the original individual has changed."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 9,
+        key: "relationships",
+        theme: { zh: "人際關係", en: "Interpersonal Relationships" },
+        sharedContext: {
+          zh: [
+            "陳先生原本具有完整的家庭、朋友、同事及合作夥伴網絡，並擁有一千萬元存款。"
+          ],
+          en: [
+            "Mr. Chen originally had a complete network of family, friends, colleagues, and collaborators, along with NT$10,000,000 in savings."
+          ]
+        },
+        scenarios: [
+          {
+            id: "Q9A",
+            code: "A",
+            tag: { zh: "狀況 A", en: "Case A" },
+            title: { zh: "所有既有人際關係完全斷裂", en: "Total Severance of All Existing Relationships" },
+            body: {
+              zh: [
+                "某次實驗後，陳先生與過去所有認識的人完全失去聯繫。",
+                "沒有人再認識他，也沒有人記得他曾經存在。",
+                "但陳先生本人仍然記得所有人，並保留全部記憶、認知、性格、價值觀及情感。"
+              ],
+              en: [
+                "After an experiment, Mr. Chen completely loses contact with everyone he ever knew.",
+                "No one recognizes him anymore, and no one remembers that he ever existed.",
+                "Yet Mr. Chen himself still remembers everyone and retains all of his memories, cognition, personality, values, and emotions."
+              ]
+            },
+            prompt: { zh: "你的選擇：原本的一千萬元存款是否仍應歸屬於陳先生？", en: "Your choice: Should the original NT$10,000,000 savings still belong to Mr. Chen?" },
+            options: [
+              {
+                value: "Yes",
+                polarity: "yes",
+                label: {
+                  zh: "是，人際關係完全斷裂不影響原有身分。",
+                  en: "Yes, severing all relationships does not alter his original identity."
+                }
+              },
+              {
+                value: "No",
+                polarity: "no",
+                label: {
+                  zh: "否，失去所有既有人際關係代表原本個體已經改變。",
+                  en: "No, losing all existing relationships means the original individual has changed."
+                }
+              }
+            ]
+          },
+          {
+            id: "Q9B",
+            code: "B",
+            tag: { zh: "狀況 B", en: "Case B" },
+            title: { zh: "所有既有人際關係完全替換", en: "Complete Replacement of All Relationships" },
+            body: {
+              zh: [
+                "陳先生原本的人際關係全部被另一套關係網絡取代。",
+                "他現在與另一群人建立了完整的家庭、朋友、同事及合作夥伴關係。新的關係網絡具有完全不同的關係歷史、互動模式及社會連結。",
+                "但陳先生本人保留全部記憶、認知、性格、價值觀及情感。"
+              ],
+              en: [
+                "Mr. Chen's original social network is completely replaced by another network of relationships.",
+                "He now shares a complete set of family, friendship, workplace, and collaborative ties with an entirely different group of people, with a wholly different relational history and social bonds.",
+                "However, Mr. Chen himself retains all of his memories, cognition, personality, values, and emotions."
+              ]
+            },
+            prompt: { zh: "你的選擇：原本的一千萬元存款是否仍應歸屬於陳先生？", en: "Your choice: Should the original NT$10,000,000 savings still belong to Mr. Chen?" },
+            options: [
+              {
+                value: "Yes",
+                polarity: "yes",
+                label: {
+                  zh: "是，人際關係全面替換不影響原有身分。",
+                  en: "Yes, replacing his entire social network does not alter his original identity."
+                }
+              },
+              {
+                value: "No",
+                polarity: "no",
+                label: {
+                  zh: "否，人際關係全面替換代表原本個體已經改變。",
+                  en: "No, replacing his entire social network means the original individual has changed."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 10,
+        key: "social_identity",
+        theme: { zh: "社會身份", en: "Social Identity" },
+        sharedContext: {
+          zh: [
+            "張先生原本具有固定的姓名、國籍、職業、社會地位及制度性身份，並擁有一千萬元存款。"
+          ],
+          en: [
+            "Mr. Zhang originally had a fixed legal name, nationality, occupation, social status, and institutional identity, along with NT$10,000,000 in savings."
+          ]
+        },
+        scenarios: [
+          {
+            id: "Q10A",
+            code: "A",
+            tag: { zh: "狀況 A", en: "Case A" },
+            title: { zh: "原有社會身份完全消失", en: "Complete Erasure of Social Identity" },
+            body: {
+              zh: [
+                "某次實驗後，張先生原本的姓名、職業、國籍、社會地位及職業資格全部從社會制度中消失。",
+                "所有機構均不再保留他的原始社會身份紀錄。",
+                "但他的身體、記憶、認知、性格、價值觀及情感全部保留。"
+              ],
+              en: [
+                "After an experiment, Mr. Zhang's original name, occupation, nationality, social status, and professional credentials are completely erased from all societal systems.",
+                "No institution retains any record of his original social identity.",
+                "However, his body, memories, cognition, personality, values, and emotions are completely preserved."
+              ]
+            },
+            prompt: { zh: "你的選擇：原本的一千萬元存款是否仍應歸屬於張先生？", en: "Your choice: Should the original NT$10,000,000 savings still belong to Mr. Zhang?" },
+            options: [
+              {
+                value: "Yes",
+                polarity: "yes",
+                label: {
+                  zh: "是，社會身份完全消失不影響原有身分。",
+                  en: "Yes, erasing his social identity does not alter his original identity."
+                }
+              },
+              {
+                value: "No",
+                polarity: "no",
+                label: {
+                  zh: "否，社會身份完全消失代表原本個體已經改變。",
+                  en: "No, erasing his social identity means the original individual has changed."
+                }
+              }
+            ]
+          },
+          {
+            id: "Q10B",
+            code: "B",
+            tag: { zh: "狀況 B", en: "Case B" },
+            title: { zh: "社會身份完全替換", en: "Complete Replacement of Social Identity" },
+            body: {
+              zh: [
+                "張先生原本的姓名、國籍、職業、社會地位及所有制度性身份全部被另一套完整的新身份取代。",
+                "現在所有機構都將他視為另一個具有不同姓名、職業及社會背景的人。",
+                "但他的身體、記憶、認知、性格、價值觀及情感全部保留。"
+              ],
+              en: [
+                "Mr. Zhang's original name, nationality, profession, social status, and all institutional identities are replaced by a complete new identity.",
+                "Every institution now recognizes him as a different person with a different name, profession, and social background.",
+                "However, his body, memories, cognition, personality, values, and emotions are completely preserved."
+              ]
+            },
+            prompt: { zh: "你的選擇：原本的一千萬元存款是否仍應歸屬於張先生？", en: "Your choice: Should the original NT$10,000,000 savings still belong to Mr. Zhang?" },
+            options: [
+              {
+                value: "Yes",
+                polarity: "yes",
+                label: {
+                  zh: "是，社會身份完全替換不影響原有身分。",
+                  en: "Yes, replacing his social identity does not alter his original identity."
+                }
+              },
+              {
+                value: "No",
+                polarity: "no",
+                label: {
+                  zh: "否，社會身份完全替換代表原本個體已經改變。",
+                  en: "No, replacing his social identity means the original individual has changed."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 11,
+        key: "comprehensive",
+        theme: { zh: "綜合實驗", en: "Comprehensive Test" },
+        sharedContext: {
+          zh: [
+            "研究員吳先生參與一項綜合性神經與生物實驗。",
+            "實驗前，他具有完整的身體及心理特徵，並擁有一千萬元存款。"
+          ],
+          en: [
+            "Researcher Mr. Wu participated in a comprehensive neuro-biological experiment.",
+            "Before the experiment, he possessed complete physical and psychological traits, along with NT$10,000,000 in savings."
+          ]
+        },
+        scenarios: [
+          {
+            id: "Q11A",
+            code: "A",
+            tag: { zh: "狀況 A", en: "Case A" },
+            title: { zh: "只保留記憶，其他心理特徵全部替換", en: "Only Memories Preserved; All Other Psychological Traits Replaced" },
+            body: {
+              zh: [
+                "實驗後，吳先生保留完整的人生記憶。",
+                "但他的認知、性格、意識體驗、價值觀、情感及人際關係全部被另一套完全不同的心理特徵取代。",
+                "他清楚記得自己過去的人生，但不再具有原本的思考方式、人格特徵、價值信念或情感連結。"
+              ],
+              en: [
+                "After the experiment, Mr. Wu retains his complete life memories.",
+                "However, his cognition, personality, conscious experience, values, emotions, and interpersonal relationships are all replaced by a completely different set of psychological traits.",
+                "He vividly remembers his past life, yet no longer possesses his former way of thinking, personality, values, or emotional bonds."
+              ]
+            },
+            prompt: { zh: "你的選擇：原本的一千萬元存款是否仍應歸屬於吳先生？", en: "Your choice: Should the original NT$10,000,000 savings still belong to Mr. Wu?" },
+            options: [
+              {
+                value: "Yes",
+                polarity: "yes",
+                label: {
+                  zh: "是，完整記憶足以維持原有身分。",
+                  en: "Yes, complete memories are sufficient to maintain his original identity."
+                }
+              },
+              {
+                value: "No",
+                polarity: "no",
+                label: {
+                  zh: "否，其他心理特徵全部替換代表原本個體已經改變。",
+                  en: "No, replacing all other psychological traits means the original individual has changed."
+                }
+              }
+            ]
+          },
+          {
+            id: "Q11B",
+            code: "B",
+            tag: { zh: "狀況 B", en: "Case B" },
+            title: { zh: "只保留身體，其他心理特徵全部消失", en: "Only Body Preserved; All Psychological Traits Lost" },
+            body: {
+              zh: [
+                "吳先生的原始身體完整保留。",
+                "但他的記憶、認知、性格、意識、價值觀、情感及自我認知全部消失。",
+                "他不再具有任何原本的心理特徵，也沒有任何心理連結能將現在的自己與過去的吳先生聯繫起來。"
+              ],
+              en: [
+                "Mr. Wu's original biological body is completely preserved.",
+                "However, his memories, cognition, personality, consciousness, values, emotions, and self-awareness have completely vanished.",
+                "He retains none of his former psychological traits, and no psychological link connects who he is now with the Mr. Wu of the past."
+              ]
+            },
+            prompt: { zh: "你的選擇：原本的一千萬元存款是否仍應歸屬於吳先生？", en: "Your choice: Should the original NT$10,000,000 savings still belong to Mr. Wu?" },
+            options: [
+              {
+                value: "Yes",
+                polarity: "yes",
+                label: {
+                  zh: "是，原本的身體足以維持原有身分。",
+                  en: "Yes, the original body alone is sufficient to maintain his original identity."
+                }
+              },
+              {
+                value: "No",
+                polarity: "no",
+                label: {
+                  zh: "否，其他心理特徵全部消失代表原本個體已經改變。",
+                  en: "No, losing all psychological traits means the original individual has changed."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE
+       ========================================================================= */
+    const STORAGE_KEY = "redefining_life_survey_v1";
+
+    let state = {
+      lang: "zh",
+      viewMode: window.innerWidth < 768 ? "mobile" : "desktop",
+      mobileStep: 0, // 0 = intro, 1..11 = question sections
+      answers: {},   // { Q1A: "Option 1", Q2A: "Yes", ... }
+      q1aReason: "",
+      q1aReasonOther: "",
+      startedAt: Date.now(),
+      submitted: false,
+      lastPayload: null,
+      syncState: null // "ok" | "warn" | "err"
+    };
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.lang === "zh" || parsed.lang === "en") state.lang = parsed.lang;
+        if (parsed.answers && typeof parsed.answers === "object") state.answers = parsed.answers;
+        if (typeof parsed.q1aReason === "string") state.q1aReason = parsed.q1aReason;
+        if (typeof parsed.q1aReasonOther === "string") state.q1aReasonOther = parsed.q1aReasonOther;
+        if (typeof parsed.startedAt === "number") state.startedAt = parsed.startedAt;
+      } catch (e) {
+        // Ignore storage parse error
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          lang: state.lang,
+          answers: state.answers,
+          q1aReason: state.q1aReason,
+          q1aReasonOther: state.q1aReasonOther,
+          startedAt: state.startedAt
+        }));
+      } catch (e) {
+        // Ignore quota errors
+      }
+    }
+
+    /* =========================================================================
+       RENDERING HELPERS
+       ========================================================================= */
+    function getTotalScenarios() {
+      return QUESTIONS.reduce((sum, q) => sum + q.scenarios.length, 0);
+    }
+
+    function getAnsweredCount() {
+      let count = 0;
+      for (const q of QUESTIONS) {
+        for (const s of q.scenarios) {
+          if (state.answers[s.id]) count++;
+        }
+      }
+      return count;
+    }
+
+    function isSectionComplete(q) {
+      return q.scenarios.every((s) => Boolean(state.answers[s.id]));
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      const t = UI[state.lang];
+      document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : "en";
+      document.title = t.pageTitle;
+
+      // Topbar text & toggle active states
+      document.getElementById("brandTitle").textContent = t.brandTitle;
+      document.getElementById("brandSub").textContent = t.brandSub;
+      document.getElementById("lblDesktop").textContent = t.desktop;
+      document.getElementById("lblMobile").textContent = t.mobile;
+
+      document.getElementById("btnLangZh").classList.toggle("active", state.lang === "zh");
+      document.getElementById("btnLangEn").classList.toggle("active", state.lang === "en");
+      document.getElementById("btnModeDesktop").classList.toggle("active", state.viewMode === "desktop");
+      document.getElementById("btnModeMobile").classList.toggle("active", state.viewMode === "mobile");
+      document.body.classList.toggle("mode-mobile", state.viewMode === "mobile");
+
+      // Config notice banner (only if endpoint URL is empty)
+      const configBanner = document.getElementById("configBanner");
+      if (!GOOGLE_SCRIPT_URL && !state.submitted) {
+        configBanner.innerHTML = `<span>⚠️</span><div>${escapeHtml(t.configNotice)}</div>`;
+        configBanner.classList.remove("hidden");
+      } else {
+        configBanner.classList.add("hidden");
+      }
+
+      // Intro Card
+      document.getElementById("heroBadge").textContent = t.heroBadge;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
+      document.getElementById("introBlock").innerHTML =
+        `<h2>${escapeHtml(t.introHeading)}</h2>` +
+        t.introParagraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+      document.getElementById("introMeta").innerHTML =
+        t.metaPills.map((m) => `<span class="meta-pill">${escapeHtml(m)}</span>`).join("");
+
+      const answered = getAnsweredCount();
+      document.getElementById("btnStartMobile").textContent =
+        answered > 0 ? `${t.continueMobile} (${answered}/22)` : t.startMobile;
+
+      // Sidebar
+      document.getElementById("sidebarTitle").textContent = t.sidebarTitle;
+      document.getElementById("btnResetDesktop").textContent = t.resetDraft;
+
+      // Submit card
+      document.getElementById("submitHeading").textContent = t.submitHeading;
+      document.getElementById("submitSub").textContent = t.submitSub;
+      document.getElementById("btnSubmitDesktop").textContent = t.submitBtn;
+
+      renderQuestions();
+      renderSidebarAndProgress();
+      updateVisibilityForMode();
+
+      if (state.submitted) {
+        renderResultCard();
+      }
+    }
+
+    function renderQuestions() {
+      const t = UI[state.lang];
+      const container = document.getElementById("questionsContainer");
+
+      container.innerHTML = QUESTIONS.map((q) => {
+        const done = isSectionComplete(q);
+        const sectionNumText = state.lang === "zh"
+          ? `${t.sectionPrefix} ${q.id} ${t.sectionSuffix}`
+          : `${t.sectionPrefix}${q.id}`;
+
+        let sharedHtml = "";
+        if (q.sharedContext) {
+          const paras = q.sharedContext[state.lang].map((p, idx) => {
+            if (q.sharedContext.quoteIndex === idx) {
+              return `<div class="quote-box">${escapeHtml(p)}</div>`;
+            }
+            return `<p>${escapeHtml(p)}</p>`;
+          }).join("");
+          sharedHtml = `<div class="shared-context">${paras}</div>`;
+        }
+
+        const scenariosHtml = q.scenarios.map((s) => {
+          const selectedVal = state.answers[s.id] || "";
+          const tagClass = s.code === "A" ? "tag-a" : "tag-b";
+          const bodyHtml = s.body[state.lang].map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+
+          const optionsHtml = s.options.map((opt) => {
+            const isSel = selectedVal === opt.value;
+            return `
+              <button
+                type="button"
+                class="option-btn ${isSel ? "selected" : ""}"
+                data-scenario="${s.id}"
+                data-value="${escapeHtml(opt.value)}"
+                onclick="selectOption('${s.id}', '${escapeHtml(opt.value)}')"
+                aria-pressed="${isSel}"
+              >
+                <span class="radio-indicator" aria-hidden="true"></span>
+                <span class="option-text">${escapeHtml(opt.label[state.lang])}</span>
+              </button>
+            `;
+          }).join("");
+
+          let followupHtml = "";
+          if (s.followup) {
+            const showFollowup = selectedVal === s.followupWhen;
+            const chipsHtml = s.followup.choices.map((c) => {
+              const isChipSel = state.q1aReason === c.value;
+              return `
+                <button
+                  type="button"
+                  class="followup-chip ${isChipSel ? "selected" : ""}"
+                  onclick="selectFollowup('${c.value}')"
+                  aria-pressed="${isChipSel}"
+                >
+                  <span>${isChipSel ? "●" : "○"}</span>
+                  <span>${escapeHtml(c.label[state.lang])}</span>
+                </button>
+              `;
+            }).join("");
+
+            const showOtherInput = showFollowup && state.q1aReason === "other";
+            followupHtml = `
+              <div class="followup-box ${showFollowup ? "visible" : ""}" id="followup_${s.id}">
+                <div class="followup-title">${escapeHtml(s.followup.title[state.lang])}</div>
+                <div class="followup-chips">${chipsHtml}</div>
+                <input
+                  type="text"
+                  id="q1aOtherInput"
+                  class="followup-input ${showOtherInput ? "" : "hidden"}"
+                  placeholder="${escapeHtml(t.otherPlaceholder)}"
+                  value="${escapeHtml(state.q1aReasonOther)}"
+                  oninput="updateFollowupOther(this.value)"
+                />
+              </div>
+            `;
+          }
+
+          return `
+            <article class="scenario-card ${selectedVal ? "answered" : ""}" id="card_${s.id}">
+              <div>
+                <div class="scenario-tag-row">
+                  <span class="scenario-tag ${tagClass}">${escapeHtml(s.tag[state.lang])}</span>
+                </div>
+                <h3 class="scenario-title">${escapeHtml(s.title[state.lang])}</h3>
+                <div class="scenario-body">${bodyHtml}</div>
+              </div>
+              <div>
+                <div class="scenario-prompt">${escapeHtml(s.prompt[state.lang])}</div>
+                <div class="options-list">${optionsHtml}</div>
+                ${followupHtml}
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        return `
+          <section class="question-section" id="section_${q.id}" data-qid="${q.id}">
+            <div class="section-header">
+              <div class="section-eyebrow">
+                <span class="section-num">${escapeHtml(sectionNumText)}</span>
+                <span class="section-theme">${escapeHtml(q.theme[state.lang])}</span>
+              </div>
+              <span class="section-status ${done ? "complete" : ""}" id="status_${q.id}">
+                ${done ? "✓ " + escapeHtml(t.completeTag) : escapeHtml(t.incompleteTag)}
+              </span>
+            </div>
+            ${sharedHtml}
+            <div class="scenarios-grid">${scenariosHtml}</div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function renderSidebarAndProgress() {
+      const t = UI[state.lang];
+      const total = getTotalScenarios();
+      const answered = getAnsweredCount();
+      const pct = Math.round((answered / total) * 100);
+
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("sidebarCount").textContent = `${answered} / ${total}`;
+
+      const navHtml = QUESTIONS.map((q) => {
+        const aDone = Boolean(state.answers[q.scenarios[0].id]);
+        const bDone = Boolean(state.answers[q.scenarios[1].id]);
+        const bothDone = aDone && bDone;
+        return `
+          <li class="nav-item">
+            <button type="button" class="${bothDone ? "done" : ""}" onclick="jumpToSection(${q.id})">
+              <span class="nav-item-left">
+                <span class="nav-num">${bothDone ? "✓" : q.id}</span>
+                <span class="nav-label">${escapeHtml(q.theme[state.lang])}</span>
+              </span>
+              <span class="nav-dots" aria-hidden="true">
+                <span class="dot ${aDone ? "filled" : ""}"></span>
+                <span class="dot ${bDone ? "filled" : ""}"></span>
+              </span>
+            </button>
+          </li>
+        `;
+      }).join("");
+
+      document.getElementById("sidebarNav").innerHTML = navHtml;
+
+      // Update mobile header counts if active
+      const mobileProg = document.getElementById("mobileProgressText");
+      if (mobileProg) mobileProg.textContent = `${answered} / ${total}`;
+    }
+
+    function updateVisibilityForMode() {
+      const workspace = document.getElementById("surveyWorkspace");
+      const resultCard = document.getElementById("resultCard");
+      const introCard = document.getElementById("introCard");
+      const stepHeader = document.getElementById("mobileStepHeader");
+      const bottomBar = document.getElementById("mobileBottomBar");
+
+      if (state.submitted) {
+        workspace.classList.add("hidden");
+        bottomBar.classList.remove("active");
+        stepHeader.classList.remove("active");
+        resultCard.classList.add("visible");
+        return;
+      }
+
+      workspace.classList.remove("hidden");
+      resultCard.classList.remove("visible");
+
+      const sections = document.querySelectorAll(".question-section");
+      if (state.viewMode === "desktop") {
+        introCard.classList.remove("hidden");
+        sections.forEach((el) => el.classList.remove("hidden"));
+        stepHeader.classList.remove("active");
+        bottomBar.classList.remove("active");
+      } else {
+        // Mobile stepper mode
+        if (state.mobileStep === 0) {
+          introCard.classList.remove("hidden");
+          sections.forEach((el) => el.classList.add("hidden"));
+          stepHeader.classList.remove("active");
+          bottomBar.classList.remove("active");
+        } else {
+          introCard.classList.add("hidden");
+          sections.forEach((el) => {
+            const qid = Number(el.dataset.qid);
+            el.classList.toggle("hidden", qid !== state.mobileStep);
+          });
+          stepHeader.classList.add("active");
+          bottomBar.classList.add("active");
+          updateMobileControls();
+        }
+      }
+    }
+
+    function updateMobileControls() {
+      const t = UI[state.lang];
+      const stepSelect = document.getElementById("mobileStepSelect");
+      const prevBtn = document.getElementById("btnMobilePrev");
+      const nextBtn = document.getElementById("btnMobileNext");
+
+      stepSelect.innerHTML = QUESTIONS.map((q) => {
+        const mark = isSectionComplete(q) ? "✓ " : "";
+        const label = state.lang === "zh"
+          ? `${mark}第 ${q.id} / 11 題 · ${q.theme.zh}`
+          : `${mark}Q${q.id} / 11 · ${q.theme.en}`;
+        return `<option value="${q.id}" ${q.id === state.mobileStep ? "selected" : ""}>${escapeHtml(label)}</option>`;
+      }).join("");
+
+      prevBtn.textContent = state.mobileStep === 1 ? t.introBtn : t.prevBtn;
+      if (state.mobileStep === QUESTIONS.length) {
+        nextBtn.textContent = t.submitBtn;
+      } else {
+        nextBtn.textContent = t.nextBtn;
+      }
+    }
+
+    function jumpMobileStep(val) {
+      const n = Number(val);
+      if (n >= 1 && n <= QUESTIONS.length) {
+        clearValidationBanner();
+        state.mobileStep = n;
+        updateVisibilityForMode();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    /* =========================================================================
+       INTERACTIONS
+       ========================================================================= */
+    function setLanguage(lang) {
+      if (state.lang === lang) return;
+      state.lang = lang;
+      saveState();
+      renderAll();
+    }
+
+    function setViewMode(mode) {
+      if (state.viewMode === mode) return;
+      state.viewMode = mode;
+      const t = UI[state.lang];
+      if (mode === "mobile" && state.mobileStep === 0 && getAnsweredCount() > 0) {
+        // Jump straight to first incomplete section if already started
+        const firstIncomplete = QUESTIONS.find((q) => !isSectionComplete(q));
+        state.mobileStep = firstIncomplete ? firstIncomplete.id : QUESTIONS.length;
+      }
+      renderAll();
+      showToast(mode === "desktop" ? t.toastSwitchedDesktop : t.toastSwitchedMobile);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startMobileSurvey() {
+      const firstIncomplete = QUESTIONS.find((q) => !isSectionComplete(q));
+      state.mobileStep = firstIncomplete ? firstIncomplete.id : 1;
+      updateVisibilityForMode();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function mobilePrev() {
+      clearValidationBanner();
+      if (state.mobileStep > 0) {
+        state.mobileStep -= 1;
+        updateVisibilityForMode();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function mobileNext() {
+      clearValidationBanner();
+      if (state.mobileStep < QUESTIONS.length) {
+        state.mobileStep += 1;
+        updateVisibilityForMode();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        handleSubmit();
+      }
+    }
+
+    function jumpToSection(qid) {
+      const el = document.getElementById(`section_${qid}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function selectOption(scenarioId, value) {
+      state.answers[scenarioId] = value;
+      if (scenarioId === "Q1A" && value !== "Option 2") {
+        state.q1aReason = "";
+        state.q1aReasonOther = "";
+      }
+      saveState();
+      clearValidationBanner();
+
+      // Update DOM in place for snappy feel without losing scroll
+      const card = document.getElementById(`card_${scenarioId}`);
+      if (card) {
+        card.classList.add("answered");
+        card.classList.remove("error-highlight");
+        card.querySelectorAll(".option-btn").forEach((btn) => {
+          const isSel = btn.dataset.value === value;
+          btn.classList.toggle("selected", isSel);
+          btn.setAttribute("aria-pressed", String(isSel));
+        });
+      }
+
+      // Toggle Q1A follow-up box
+      if (scenarioId === "Q1A") {
+        const fu = document.getElementById("followup_Q1A");
+        if (fu) {
+          fu.classList.toggle("visible", value === "Option 2");
+          if (value !== "Option 2") {
+            fu.querySelectorAll(".followup-chip").forEach((chip) => {
+              chip.classList.remove("selected");
+              chip.setAttribute("aria-pressed", "false");
+              chip.firstElementChild.textContent = "○";
+            });
+            const otherInput = document.getElementById("q1aOtherInput");
+            if (otherInput) {
+              otherInput.value = "";
+              otherInput.classList.add("hidden");
+            }
+          }
+        }
+      }
+
+      // Update section completion badge
+      const q = QUESTIONS.find((item) => item.scenarios.some((s) => s.id === scenarioId));
+      if (q) {
+        const done = isSectionComplete(q);
+        const badge = document.getElementById(`status_${q.id}`);
+        const t = UI[state.lang];
+        if (badge) {
+          badge.classList.toggle("complete", done);
+          badge.textContent = done ? `✓ ${t.completeTag}` : t.incompleteTag;
+        }
+      }
+
+      renderSidebarAndProgress();
+      if (state.viewMode === "mobile" && state.mobileStep > 0) {
+        updateMobileControls();
+      }
+    }
+
+    function selectFollowup(reasonVal) {
+      state.q1aReason = reasonVal;
+      saveState();
+      clearValidationBanner();
+
+      const fu = document.getElementById("followup_Q1A");
+      if (fu) {
+        const q1a = QUESTIONS[0].scenarios[0];
+        fu.querySelectorAll(".followup-chip").forEach((chip, idx) => {
+          const isSel = q1a.followup.choices[idx].value === reasonVal;
+          chip.classList.toggle("selected", isSel);
+          chip.setAttribute("aria-pressed", String(isSel));
+          chip.firstElementChild.textContent = isSel ? "●" : "○";
+        });
+      }
+
+      const otherInput = document.getElementById("q1aOtherInput");
+      if (otherInput) {
+        otherInput.classList.toggle("hidden", reasonVal !== "other");
+        if (reasonVal === "other") otherInput.focus();
+      }
+    }
+
+    function updateFollowupOther(val) {
+      state.q1aReasonOther = val;
+      saveState();
+    }
+
+    function resetDraft() {
+      const t = UI[state.lang];
+      if (!confirm(t.resetConfirm)) return;
+      state.answers = {};
+      state.q1aReason = "";
+      state.q1aReasonOther = "";
+      state.startedAt = Date.now();
+      state.mobileStep = 0;
+      localStorage.removeItem(STORAGE_KEY);
+      renderAll();
+      showToast(t.resetDone);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearValidationBanner() {
+      const banner = document.getElementById("validationBanner");
+      banner.classList.remove("visible");
+      banner.textContent = "";
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    /* =========================================================================
+       VALIDATION & SUBMISSION TO GOOGLE SHEETS
+       ========================================================================= */
+    function buildPayload() {
+      const durationSec = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000));
+      let q1aReasonFinal = "";
+      if (state.answers.Q1A === "Option 2") {
+        if (state.q1aReason === "other") {
+          q1aReasonFinal = `Other: ${state.q1aReasonOther.trim()}`;
+        } else if (state.q1aReason) {
+          const choiceObj = QUESTIONS[0].scenarios[0].followup.choices.find((c) => c.value === state.q1aReason);
+          q1aReasonFinal = choiceObj ? `${choiceObj.label.zh} / ${choiceObj.label.en}` : state.q1aReason;
+        }
+      }
+
+      const payload = {
+        submissionId: `sub_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+        submittedAt: new Date().toISOString(),
+        language: state.lang === "zh" ? "繁體中文" : "English",
+        viewMode: state.viewMode,
+        durationSeconds: durationSec,
+        spreadsheetId: SPREADSHEET_ID,
+        Q1A_reason: q1aReasonFinal
+      };
+
+      for (const q of QUESTIONS) {
+        for (const s of q.scenarios) {
+          const val = state.answers[s.id] || "";
+          const opt = s.options.find((o) => o.value === val);
+          payload[s.id] = val;
+          payload[`${s.id}_label`] = opt ? opt.label.zh : "";
+        }
+      }
+      return payload;
+    }
+
+    function validateBeforeSubmit() {
+      const t = UI[state.lang];
+      const missing = [];
+      for (const q of QUESTIONS) {
+        for (const s of q.scenarios) {
+          if (!state.answers[s.id]) {
+            missing.push({ qid: q.id, sid: s.id, label: `Q${q.id}-${s.code}` });
+          }
+        }
+      }
+
+      if (missing.length > 0) {
+        const first = missing[0];
+        const banner = document.getElementById("validationBanner");
+        banner.textContent = t.validationMissing(missing.length, first.label);
+        banner.classList.add("visible");
+
+        if (state.viewMode === "mobile") {
+          state.mobileStep = first.qid;
+          updateVisibilityForMode();
+        }
+
+        setTimeout(() => {
+          const card = document.getElementById(`card_${first.sid}`);
+          if (card) {
+            card.classList.add("error-highlight");
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }, 60);
+        return false;
+      }
+
+      // Check Q1A Option 2 follow-up reason
+      if (state.answers.Q1A === "Option 2") {
+        const missingReason = !state.q1aReason || (state.q1aReason === "other" && !state.q1aReasonOther.trim());
+        if (missingReason) {
+          const banner = document.getElementById("validationBanner");
+          banner.textContent = t.validationFollowup;
+          banner.classList.add("visible");
+          if (state.viewMode === "mobile") {
+            state.mobileStep = 1;
+            updateVisibilityForMode();
+          }
+          setTimeout(() => {
+            const card = document.getElementById("card_Q1A");
+            if (card) {
+              card.classList.add("error-highlight");
+              card.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          }, 60);
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    async function sendToGoogleSheets(payload) {
+      if (!GOOGLE_SCRIPT_URL) {
+        return "warn";
+      }
+      try {
+        // Using text/plain avoids CORS preflight while Apps Script reads e.postData.contents
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return "ok";
+      } catch (err) {
+        // Fallback: no-cors; Apps Script deduplicates by submissionId so retries won't double-write
+        try {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          return "ok";
+        } catch (err2) {
+          console.error("Google Sheets submission error:", err2);
+          return "err";
+        }
+      }
+    }
+
+    async function handleSubmit(e) {
+      if (e) e.preventDefault();
+      if (!validateBeforeSubmit()) return;
+
+      const t = UI[state.lang];
+      const desktopBtn = document.getElementById("btnSubmitDesktop");
+      const mobileNextBtn = document.getElementById("btnMobileNext");
+
+      desktopBtn.disabled = true;
+      desktopBtn.innerHTML = `<span class="spinner"></span><span>${escapeHtml(t.submittingBtn)}</span>`;
+      mobileNextBtn.disabled = true;
+      mobileNextBtn.innerHTML = `<span class="spinner"></span><span>${escapeHtml(t.submittingBtn)}</span>`;
+
+      const payload = buildPayload();
+      const syncStatus = await sendToGoogleSheets(payload);
+
+      state.lastPayload = payload;
+      state.syncState = syncStatus;
+      state.submitted = true;
+      localStorage.removeItem(STORAGE_KEY);
+
+      desktopBtn.disabled = false;
+      mobileNextBtn.disabled = false;
+
+      renderAll();
+      if (syncStatus === "ok") showToast(t.toastSubmitted);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function retrySync() {
+      if (!state.lastPayload) return;
+      const syncStatus = await sendToGoogleSheets(state.lastPayload);
+      state.syncState = syncStatus;
+      renderResultCard();
+    }
+
+    function renderResultCard() {
+      const t = UI[state.lang];
+      const card = document.getElementById("resultCard");
+
+      const syncText =
+        state.syncState === "ok" ? t.syncOk :
+        state.syncState === "warn" ? t.syncWarn : t.syncErr;
+      const syncIcon =
+        state.syncState === "ok" ? "✓" :
+        state.syncState === "warn" ? "ℹ" : "!";
+
+      const summaryCards = QUESTIONS.map((q) => {
+        const pills = q.scenarios.map((s) => {
+          const val = state.answers[s.id];
+          const opt = s.options.find((o) => o.value === val);
+          let label = "";
+          if (s.id === "Q1A") label = val === "Option 1" ? t.pillQ1A1 : t.pillQ1A2;
+          else if (s.id === "Q1B") label = val === "Merge" ? t.pillQ1B1 : t.pillQ1B2;
+          else label = opt && opt.polarity === "yes" ? t.pillPreserved : t.pillChanged;
+
+          const cls = opt && opt.polarity === "yes" ? "pill-yes" : "pill-no";
+          return `<span class="summary-pill ${cls}">${s.code}: ${escapeHtml(label)}</span>`;
+        }).join("");
+
+        return `
+          <div class="summary-item">
+            <div class="summary-item-head">
+              <span>${q.id}. ${escapeHtml(q.theme[state.lang])}</span>
+            </div>
+            <div>${pills}</div>
+          </div>
+        `;
+      }).join("");
+
+      card.innerHTML = `
+        <div class="result-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2 class="result-title">${escapeHtml(t.resultTitle)}</h2>
+        <p class="result-lead"><strong>${escapeHtml(t.resultThanks)}</strong> ${escapeHtml(t.resultClosing)}</p>
+
+        <div class="sync-status ${state.syncState || "warn"}">
+          <span>${syncIcon}</span>
+          <span>${escapeHtml(syncText)}</span>
+        </div>
+
+        <h3 style="font-size:15px; margin-bottom:4px;">${escapeHtml(t.summaryHeading)}</h3>
+        <p style="font-size:13px; color:var(--ink-muted);">${escapeHtml(t.summarySub)}</p>
+        <div class="summary-grid">${summaryCards}</div>
+
+        <div class="result-actions">
+          ${state.syncState === "err" ? `<button type="button" class="btn-primary" onclick="retrySync()">${escapeHtml(t.retryBtn)}</button>` : ""}
+          <button type="button" class="btn-secondary" onclick="downloadCSV()">${escapeHtml(t.downloadCsv)}</button>
+          <button type="button" class="btn-secondary" onclick="downloadJSON()">${escapeHtml(t.downloadJson)}</button>
+          <button type="button" class="btn-ghost" onclick="retakeSurvey()">${escapeHtml(t.retakeBtn)}</button>
+        </div>
+      `;
+    }
+
+    function downloadJSON() {
+      if (!state.lastPayload) return;
+      const blob = new Blob([JSON.stringify(state.lastPayload, null, 2)], { type: "application/json;charset=utf-8" });
+      triggerDownload(blob, `redefining-life-${Date.now()}.json`);
+    }
+
+    function downloadCSV() {
+      if (!state.lastPayload) return;
+      const keys = Object.keys(state.lastPayload);
+      const escapeCsv = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const csv = "\uFEFF" + keys.map(escapeCsv).join(",") + "\n" + keys.map((k) => escapeCsv(state.lastPayload[k])).join(",");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      triggerDownload(blob, `redefining-life-${Date.now()}.csv`);
+    }
+
+    function triggerDownload(blob, filename) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+    }
+
+    function retakeSurvey() {
+      state.answers = {};
+      state.q1aReason = "";
+      state.q1aReasonOther = "";
+      state.startedAt = Date.now();
+      state.submitted = false;
+      state.lastPayload = null;
+      state.syncState = null;
+      state.mobileStep = 0;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* =========================================================================
+       INIT
+       ========================================================================= */
+    document.getElementById("surveyForm").addEventListener("submit", handleSubmit);
+    loadSavedState();
+    renderAll();
+  </script>
+</body>
+</html>
